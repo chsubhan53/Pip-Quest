@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<!--PQ2--><!-- Pip Quest – Crown of Colors | © 2026 Hafiz Subhan Ali. All Rights Reserved. Owner: Hafiz Subhan Ali | Instagram: @ch_subhan53 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="author" content="Hafiz Subhan Ali">
+<meta name="copyright" content="© 2026 Hafiz Subhan Ali">
+<title>Pip Quest – Crown of Colors</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:#0b0f26;overflow:hidden;font-family:"Trebuchet MS",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+#w{position:absolute;width:800px;height:480px;overflow:hidden;border-radius:12px;background:#000;box-shadow:0 0 40px rgba(0,0,0,0.5)}
+canvas{width:800px;height:480px;display:block}
+.s{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,14,40,0.85);text-align:center;backdrop-filter:blur(4px)}
+.s.on{display:flex}
+#menu{background:linear-gradient(180deg,rgba(27,79,168,0.4),rgba(10,15,44,0.95))}
+h1{font-size:64px;margin:0;color:#ffcb2e;text-shadow:0 4px 0 #c2590a,0 9px 16px rgba(0,0,0,0.5);letter-spacing:3px}
+h2{margin:0;font-size:32px;color:#ffcb2e}
+.sub{font-size:20px;letter-spacing:5px;color:#bfe6ff;margin-bottom:8px}
+p{margin:4px;font-size:16px;line-height:1.5}
+.b{background:linear-gradient(180deg,#ffd84d,#ff9a1f);border:0;border-bottom:4px solid #b4560b;border-radius:14px;padding:10px 28px;font:700 20px "Trebuchet MS",sans-serif;color:#4a2300;cursor:pointer;min-width:220px;transition:transform 0.1s,filter 0.2s}
+.b:hover{filter:brightness(1.1)}
+.b.g{background:linear-gradient(180deg,#7de3ff,#2aa4e6);border-color:#12628f;color:#04304a}
+.b:active{transform:translateY(3px);border-bottom-width:2px}
+.b.sm{min-width:110px;padding:8px 16px;font-size:16px}
+.dfb{background:linear-gradient(180deg,#7de3ff,#2aa4e6);border-bottom-color:#12628f;color:#04304a;min-width:92px}
+.dfb.on{background:linear-gradient(180deg,#ffd84d,#ff9a1f);border-bottom-color:#b4560b;color:#4a2300;box-shadow:0 0 12px rgba(255,210,63,0.6)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#lv{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-height:320px;overflow-y:auto;padding:10px}
+.wc{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:rgba(0,0,0,0.4);border:2px solid rgba(255,255,255,0.2);width:140px;transition:border-color 0.2s}
+.wc:hover{border-color:rgba(255,210,63,0.5)}
+.wc h3{margin:0;font-size:14px;color:#ffcb2e;height:36px;display:flex;align-items:center;justify-content:center}
+.lb{padding:8px 0;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:#2a3a8a;color:#fff;font:700 14px "Trebuchet MS",sans-serif;cursor:pointer;transition:background 0.2s}
+.lb:hover:not(:disabled){background:#3a4a9a}
+.lb:disabled{opacity:0.4;cursor:default;background:#1a2a6a}
+.lb small{display:block;font-weight:400;font-size:11px;opacity:0.8}
+.ft{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px;font-size:12px;opacity:0.8}
+.badge{padding:4px 14px;border-radius:20px;background:linear-gradient(90deg,#3a2a00,#6b4a00,#3a2a00);border:2px solid #ffd23f;color:#ffe9a0;font-weight:700;font-size:12px;box-shadow:0 0 12px rgba(255,210,63,0.4)}
+.ig{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;transition:color 0.2s}
+.ig:hover{color:#ffcb2e}
+#hb{position:absolute;top:12px;right:12px;display:none;gap:8px;z-index:10}
+#hb button{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);background:rgba(0,0,0,0.5);color:#fff;font-size:18px;cursor:pointer;transition:background 0.2s}
+#hb button:hover{background:rgba(255,255,255,0.2)}
+#fd{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:50}
+#tc{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;justify-content:space-between;padding:0 24px;pointer-events:none;z-index:100}
+body.touch.pl #tc{display:flex}
+#tc div{display:flex;gap:16px;align-items:flex-end}
+.tb{pointer-events:auto;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.15);border:3px solid rgba(255,255,255,0.5);color:#fff;font:700 32px sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;backdrop-filter:blur(4px);transition:transform 0.1s,background 0.1s}
+.tb:active{background:rgba(255,210,63,0.4);border-color:#ffd23f;transform:scale(0.92)}
+#ut{font-size:14px;font-weight:1000;background:rgba(116,65,205,.45);border-color:#c8a5ff;color:#fff;letter-spacing:1px}
+#rot{position:fixed;left:0;right:0;display:none;text-align:center;font-size:16px;color:#ffe9a0;padding:20px;background:rgba(0,0,0,0.9);z-index:200}
+body.touch.por #rot{display:block}
+*{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#levels .ft{display:none}
+#lv .lb{padding:6px 0}
+#sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;max-width:760px;max-height:340px;overflow-y:auto;padding:10px}
+.cd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:12px;background:rgba(0,0,0,0.4);border:2px solid rgba(255,255,255,0.2);transition:border-color 0.2s}
+.cd.on{border-color:#ffd23f;box-shadow:0 0 12px rgba(255,210,63,0.5)}
+.cd i{width:28px;height:28px;border-radius:50%;border:3px solid;display:block}
+.cd b{font-size:14px;color:#ffcb2e}
+.cd small{font-size:11px;height:28px;line-height:14px;text-align:center;opacity:0.9}
+.cd .lb{width:100%;padding:6px 0;font-size:12px;margin-top:4px}
+#wl{font-size:18px;font-weight:700;color:#ffe9a0;margin-bottom:8px}
+.mission-card{background:rgba(0,0,0,0.4);padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,0.2);width:320px;transition:border-color 0.2s}
+.mission-card:hover{border-color:rgba(255,210,63,0.5)}
+
+.story-screen{background:radial-gradient(ellipse at 50% 20%,rgba(67,78,151,.55),rgba(5,8,27,.97) 70%);padding:22px;box-sizing:border-box;gap:10px}
+.story-top{width:min(720px,94%);display:flex;justify-content:space-between;color:#ffe7a1;font-size:12px;font-weight:900;letter-spacing:2px}
+.story-art{width:min(720px,94%);height:190px;position:relative;overflow:hidden;border-radius:16px;border:2px solid rgba(255,255,255,.18);background:linear-gradient(135deg,#263e72,#151a45 55%,#472e70);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px #0008}
+.story-art:before,.story-art:after{content:"";position:absolute;bottom:-24px;width:70%;height:90px;background:#0a1230;clip-path:polygon(0 100%,12% 25%,24% 75%,38% 8%,52% 75%,68% 15%,82% 70%,100% 0,100% 100%);opacity:.8}
+.story-art:after{transform:scaleX(-1);opacity:.55;bottom:-40px}
+.story-orb{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff9 0,#a7d8ff88 20%,#7b75ff22 60%,transparent 72%);top:12px;left:calc(50% - 60px);filter:blur(2px);animation:storyPulse 3.4s ease-in-out infinite}
+.story-silhouette{width:112px;height:112px;border-radius:44% 44% 48% 48%;display:flex;align-items:center;justify-content:center;font-size:48px;letter-spacing:0;color:#fff;border:4px solid rgba(255,255,255,.55);box-shadow:0 8px 28px #0009;position:relative;animation:storyFloat 3s ease-in-out infinite;background:radial-gradient(circle at 50% 38%,#ffddb8 0 26%,#f28a42 27% 55%,#49316f 56% 100%)}
+.story-silhouette:before{content:'';position:absolute;left:8px;right:8px;top:-10px;height:42px;background:var(--hero-hair,#ffb12e);clip-path:polygon(0 72%,12% 25%,25% 55%,38% 0,52% 52%,67% 5%,79% 48%,100% 18%,92% 100%,10% 100%);filter:drop-shadow(0 3px 2px #0008)}
+.story-char-kaze{--hero-hair:#5cb8ff;background:radial-gradient(circle at 50% 38%,#ffe0c0 0 26%,#d98c65 27% 55%,#20466e 56% 100%)}
+.story-char-gale{--hero-hair:#55d59b;background:radial-gradient(circle at 50% 38%,#ffe0c0 0 26%,#4eae84 27% 55%,#225c4a 56% 100%)}
+.story-char-mira{--hero-hair:#c4a0ff;background:radial-gradient(circle at 50% 38%,#ffe5d5 0 26%,#c27aab 27% 55%,#573a83 56% 100%)}
+.story-char-shadow{--hero-hair:#21182f;background:radial-gradient(circle at 50% 38%,#cbb9ad 0 24%,#3a2c53 25% 58%,#151124 59% 100%);border-color:#c7a6ff;color:#f0dfff}
+.story-char-boss{--hero-hair:#8b4b38;background:radial-gradient(circle at 50% 38%,#d7a17c 0 25%,#8a493a 26% 58%,#302039 59% 100%)}
+@keyframes storyPulse{50%{transform:scale(1.22);opacity:.65}}
+@keyframes storyFloat{50%{transform:translateY(-7px)}}
+.story-silhouette{position:relative;z-index:2;font-size:86px;font-weight:1000;color:#fff;text-shadow:0 5px 0 #27264f,0 0 30px #a9d9ff;letter-spacing:-5px}
+.story-panel{width:min(720px,94%);box-sizing:border-box;text-align:left;background:linear-gradient(135deg,rgba(23,31,72,.98),rgba(10,14,39,.98));border:1px solid rgba(255,220,130,.45);border-radius:16px;padding:14px 18px;box-shadow:0 12px 32px #0009}
+.story-speaker{font-size:11px;letter-spacing:2px;color:#8fe7ff;font-weight:900;margin-bottom:4px}
+.story-panel h2{font-size:24px;margin:0 0 6px;color:#ffdb70}
+.story-panel p{font-size:16px;line-height:1.45;min-height:44px;margin:0;color:#f4f5ff}
+.story-actions{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.story-actions span{font-size:11px;color:#b8c6ed;letter-spacing:1px}
+.story-actions .b{min-width:150px;padding:8px 16px;font-size:16px}
+@media(max-height:560px){.story-screen{gap:6px;padding:8px}.story-art{height:140px}.story-panel{padding:9px 14px}.story-panel h2{font-size:20px}.story-panel p{font-size:14px;min-height:34px}.story-silhouette{font-size:65px}}
+
+
+/* === ANIME 2D REMAKE: polished menus, glass panels and responsive HUD === */
+body{background:radial-gradient(ellipse at 50% 0%,#263d82 0%,#10142f 58%,#070a19 100%);}
+#w{border:1px solid rgba(184,218,255,.34);border-radius:18px;box-shadow:0 0 0 2px #0b102b,0 22px 70px #000b,0 0 42px #7a79ff35;background:#090f2c;}
+.s{background:linear-gradient(145deg,rgba(13,20,53,.96),rgba(7,10,29,.97));backdrop-filter:blur(10px);}
+#menu{background:radial-gradient(ellipse at 50% 18%,rgba(76,133,255,.36),transparent 48%),linear-gradient(180deg,rgba(12,24,65,.58),rgba(6,9,29,.97));}
+h1{font-size:68px;letter-spacing:5px;color:#fff2b8;text-shadow:0 2px 0 #ff9e44,0 5px 0 #8b3b74,0 12px 26px #000b,0 0 28px #8adfff88;}
+h2{color:#fff0b1;text-shadow:0 3px 14px #ffb84c55;letter-spacing:1px;}
+.sub{color:#c8edff;text-shadow:0 2px 12px #65bfff;letter-spacing:4px;font-weight:900;}
+.b{border:1px solid rgba(255,255,255,.36);border-bottom:4px solid #a44e12;border-radius:13px;background:linear-gradient(180deg,#fff09a 0%,#ffc13e 45%,#ff8b35 100%);box-shadow:0 7px 18px #0006,inset 0 1px 0 #fff9;font-weight:900;text-shadow:0 1px #fff7;}
+.b.g{background:linear-gradient(180deg,#b9f1ff,#62caff 48%,#347be7);border-bottom-color:#174d9c;color:#10254d;}
+.b:hover{filter:brightness(1.14) saturate(1.12);transform:translateY(-1px);box-shadow:0 10px 24px #0008,0 0 18px #8edfff55;}
+.wc,.cd,.mission-card{background:linear-gradient(145deg,rgba(61,82,151,.42),rgba(12,17,48,.88));border:1px solid rgba(190,218,255,.28);box-shadow:0 8px 22px #0005,inset 0 1px 0 #ffffff12;backdrop-filter:blur(5px);}
+.lb{border:1px solid #9acaff66;background:linear-gradient(180deg,#445eb0,#263a7b);box-shadow:inset 0 1px 0 #ffffff33,0 3px 8px #0005;}
+.lb:hover:not(:disabled){background:linear-gradient(180deg,#6785df,#3a56a5);}
+#settings .speed-control{background:linear-gradient(145deg,#26386c,#111a40)!important;border:1px solid #9fcaff66!important;box-shadow:0 8px 24px #0006;}
+.story-panel{background:linear-gradient(145deg,rgba(35,51,104,.98),rgba(10,14,39,.99));border:1px solid #ffe19b88;box-shadow:0 15px 42px #000b,0 0 24px #8bbcff22;}
+.story-art{border-color:#b6d7ff77;box-shadow:0 14px 34px #000a,0 0 25px #8c9eff33;}
+#hb button{background:linear-gradient(145deg,#354b91,#141d48);border-color:#b6d8ff99;box-shadow:0 3px 12px #0008;}
+#tc .tb{background:linear-gradient(145deg,#283b75bb,#101a43bb);border-color:#c8e6ff99;box-shadow:0 5px 18px #0007, inset 0 1px 0 #fff4;}
+#tc #ut{background:linear-gradient(145deg,#b37aff,#6335bd);border-color:#ead6ff;box-shadow:0 0 20px #a875ff88;}
+/* clearer title and gameplay status */
+
+</style>
+</head>
+<body>
+<div id="w">
+<canvas id="c"></canvas>
+<div id="hb">
+<button id="bp" title="Pause">❚❚</button>
+<button id="br" title="Restart">↻</button>
+</div>
+
+<div class="s on" id="menu">
+<h1>PIP QUEST</h1>
+<div class="sub">CROWN OF COLORS &mdash; ANIME 2D EDITION</div>
+<button class="b" id="mp">▶ PLAY</button>
+<div class="row dfr"></div>
+<button class="b g" data-go="levels">Level Select</button>
+<button class="b g" data-go="secret">✦ SECRET RIFTS</button>
+<div class="row">
+<button class="b g sm" data-go="shop">🛒 Shop</button>
+<button class="b g sm" data-go="missions">📜 Missions</button>
+<button class="b g sm" data-go="settings">Settings</button>
+<button class="b g sm" data-go="credits">Credits</button>
+</div>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="levels">
+<h2>Choose Your World</h2>
+<div class="row dfr"></div>
+<div id="lv"></div>
+<button class="b g" data-go="menu">← Back</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="secret">
+<h2>Secret Rifts</h2>
+<p id="secret-note">Three hidden realms and three hidden bosses await beyond the Crown.</p>
+<div id="secret-list" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:720px"></div>
+<button class="b g" data-go="menu">← Back</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="shop">
+<h2>Character Shop</h2>
+<p id="wl"></p>
+<div id="sg"></div>
+<div class="row">
+<button class="b g sm" id="pv">◀ Prev</button>
+<button class="b g sm" data-go="menu">← Back</button>
+<button class="b g sm" id="nx">Next ▶</button>
+</div>
+<p style="font-size:11px;opacity:0.7;margin-top:8px">© 2026 Hafiz Subhan Ali · @ch_subhan53</p>
+</div>
+
+<div class="s" id="missions">
+<h2>Missions & Rewards</h2>
+<div class="row" style="margin-bottom:12px">
+<button class="b sm" id="dailyBtn">Claim Daily Reward</button>
+</div>
+<div id="ml" style="display:flex;flex-direction:column;gap:10px;align-items:center"></div>
+<button class="b g" data-go="menu" style="margin-top:12px">← Back</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="settings">
+<h2>Settings</h2>
+<div class="row dfr"></div>
+<div class="speed-control" style="width:min(520px,94%);background:#151b3d;border:1px solid #53618f;border-radius:12px;padding:12px;box-sizing:border-box;margin:10px auto">
+<label for="player-speed" style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px"><span>Player Movement Speed</span><span id="speed-value">100%</span></label>
+<input id="player-speed" type="range" min="50" max="160" step="5" value="100" style="width:100%;accent-color:#ffd45e">
+<div style="display:flex;justify-content:space-between;font-size:11px;opacity:.75"><span>50% Slow</span><span>100% Normal</span><span>160% Fast</span></div>
+<p style="font-size:12px;margin:8px 0 0;opacity:.8">Choose how fast your character runs and dashes. Your setting is saved automatically.</p>
+</div>
+<button class="b" id="tm"></button>
+<button class="b" id="ts"></button>
+<button class="b g" id="rs">Reset Progress</button>
+<button class="b g" data-go="menu">← Back</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="credits">
+<h2>Credits</h2>
+<p>Game design, art, code &amp; music<br>by <b>Hafiz Subhan Ali</b></p>
+<p>Owner: <b>Hafiz Subhan Ali</b> · Instagram: <b>@ch_subhan53</b></p>
+<p>Restore the Crown of Colors across 25 story chapters!<br>Anime 2D worlds, animated heroes and cinematic boss battles.<br>Arrows/WASD move · Space jump (twice!) · X skill · Z Ultimate · Esc pause<br>All story scenes are in English and play once per level: opening, mid-level, boss entrance and ending. Restarting skips scenes already watched.<br>Defeat the balanced boss to earn the gate key. Shop heroes with coins. Clear the main story to unlock 3 Secret Rifts and hidden bosses. Collect coins and defeat enemies to charge your Ultimate (Z).</p>
+<button class="b g" data-go="menu">← Back</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="pause">
+<h2>Paused</h2>
+<p id="pd"></p>
+<button class="b" id="rsm">Resume</button>
+<button class="b g" id="rst">Restart Level</button>
+<button class="b g" data-go="levels">Level Select</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="over">
+<h1 style="font-size:48px">GAME OVER</h1>
+<p id="os"></p>
+<button class="b" id="ret">Try Again</button>
+<button class="b g" data-go="levels">Level Select</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="clear">
+<h2>Level Complete!</h2>
+<p id="cs"></p>
+<button class="b" id="nxt">Next Level ▶</button>
+<button class="b g" id="rpl">Replay</button>
+<button class="b g" data-go="levels">Level Select</button>
+<div class="ft"></div>
+</div>
+
+<div class="s" id="winv">
+<h1 style="font-size:48px">VICTORY!</h1>
+<p>Pip restored all the Crowns of Color!</p>
+<p id="ws"></p>
+<button class="b" data-go="menu">Main Menu</button>
+<div class="ft"></div>
+</div>
+
+<div class="s story-screen" id="story">
+<div class="story-top"><span id="story-chapter">CHAPTER 01</span><span id="story-phase">STORY SCENE</span></div>
+<div class="story-art" id="story-art"><div class="story-orb"></div><div class="story-silhouette" id="story-silhouette">P</div></div>
+<div class="story-panel">
+<div class="story-speaker" id="story-speaker">PIP</div>
+<h2 id="story-heading">A New Beginning</h2>
+<p id="story-line">The journey begins...</p>
+<div class="story-actions"><span id="story-progress">SCENE 1 / 3</span><button class="b" id="story-next">Continue ▶</button></div>
+</div>
+</div>
+<div id="fd"></div>
+</div>
+
+<div id="rot">📱 बेहतर अनुभव के लिए फोन को आड़ा (landscape) करें</div>
+<div id="tc">
+<div>
+<span class="tb" data-k="l">◀</span>
+<span class="tb" data-k="r">▶</span>
+</div>
+<div>
+<span class="tb" data-k="x">✦</span>
+<span class="tb" id="ut">ULT</span>
+<span class="tb" data-k="j">▲</span>
+</div>
+</div>
+
+<script>
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),T=32,VW=800,VH=480,GR=0.55,DN=['Easy','Normal','Hard'];
+let sv={un:1,hi:0,mus:1,snd:1,df:1,wal:0,own:[0],ch:0,missions:{coins:0,enemies:0,levels:0},missionClaims:{m1:false,m2:false,m3:false},dailyReward:0,lastDaily:0,storySeen:{},speed:100};
+try{
+const saved=JSON.parse(localStorage.getItem('pq'));
+if(saved){sv={...sv,...saved};if(!sv.missions)sv.missions={coins:0,enemies:0,levels:0};if(!sv.missionClaims)sv.missionClaims={m1:false,m2:false,m3:false};if(!sv.storySeen||typeof sv.storySeen!=='object')sv.storySeen={};}
+}catch(e){}
+if(![0,1,2].includes(sv.df))sv.df=1;
+if(!Array.isArray(sv.own)||!sv.own.includes(0))sv.own=[0];
+if(!sv.own.includes(sv.ch))sv.ch=0;
+sv.speed=Math.max(50,Math.min(160,Number(sv.speed)||100));
+sv.wal=Math.max(0,sv.wal|0);
+sv.un=Math.max(1,Math.min(25,sv.un|0));
+
+const save=()=>{try{localStorage.setItem('pq',JSON.stringify(sv))}catch(e){}};
+const NM=['Sunny Meadows','Hilltop Hop','Windy Orchard','Mossy Guardian','Glow Caverns','Crystal Depths','Whisper Tunnels','Gem Golem','Dune Run','Cactus Canyon','Mirage Mile','Sand Guardian','Frosty Trail','Ice Summit','Blizzard Bridge','Frost Warden','Ember Halls','Magma Run','Ash Gauntlet',"Dracky's Keep",'Sky Harbor','Storm Spires','Cloud Kingdom','The Void Throne','ULTIMATE: Rune Labyrinth','SECRET: Starfall Shrine','SECRET: Dragon Abyss','SECRET: Crown Eater’s Rift'];
+const WN=['Grasslands','Crystal Caves','Golden Desert','Snow Peaks','Lava Castle','Sky Ruins','ULTIMATE ZONE'];
+const TH=[{s:['#4fb8ff','#d6f3ff'],t:'#4cc23f',d:'#8a5a2b',b:'#c9792f'},{s:['#150c2a','#3b2a63'],t:'#7d68c0',d:'#3a2e5e',b:'#8a6fcf'},{s:['#ffa43a','#ffe9a8'],t:'#f2d27a',d:'#d19a45',b:'#c4793a'},{s:['#7fa9de','#eaf6ff'],t:'#fff',d:'#8fc0e0',b:'#6f9ccc'},{s:['#2a0808','#b02a18'],t:'#666',d:'#2e2e3a',b:'#6b3030'},{s:['#10143d','#563b91'],t:'#9a8cff',d:'#34366f',b:'#7863bd'},{s:['#090b24','#30235c'],t:'#b49aff',d:'#30275a',b:'#51428a'}];
+
+let L=null,M,P,ens=[],items=[],fbs=[],parts=[],bumps={},C=[],Ks=[],cam=0,state='menu',lv=0,lives=3,score=0,coins=0,st=0,T0=0,wt=0,dt=0,Q=1,kk={l:0,r:0,j:0,x:0},pj=0,px=0,busy=0;
+
+const CH=[
+{n:'Pip',c:0,h:'#18b6a8',s:'#ff8a1f',k:'#ffd2a8',p:'Fire Flower (needs flower)',cd:14,sp:{n:1,a:0,v:6.5,r:6,d:1,col:'#ffb01a',g:1}},
+{n:'Kaze',c:150,h:'#ff8f1f',s:'#ff6a00',k:'#ffd2a8',a:1,p:'Shadow Clones x3',cd:26,sp:{n:3,a:1.1,v:7,r:6,d:1,col:'#7ad1ff'}},
+{n:'Gale',c:150,h:'#58d6a0',s:'#3a9a7a',k:'#ffd2a8',p:'Wind Slash (pierce)',cd:14,sp:{n:1,a:0,v:9.5,r:12,d:1,pi:1,l:30,col:'#bff7ff'}},
+{n:'Frost',c:200,h:'#bfe9ff',s:'#4a7ad0',k:'#ffe0d0',p:'Ice Shard (freeze)',cd:18,sp:{n:1,a:0,v:7,r:7,d:1,fz:150,col:'#9fe8ff'}},
+{n:'Sparky',c:250,h:'#ffd23f',s:'#2a5ad0',k:'#ffd2a8',a:2,p:'Thunder Bolt',cd:16,sp:{n:1,a:0,v:12,r:5,d:2,pi:1,l:40,col:'#fff34a'}},
+{n:'Ryu',c:300,h:'#d83a3a',s:'#f4f4f4',k:'#ffd2a8',a:1,p:'Dragon Wave',cd:22,sp:{n:1,a:0,v:7,r:14,d:2,l:80,col:'#ff6a2a'}},
+{n:'Stretch',c:350,h:'#e8c24a',s:'#d83a3a',k:'#ffd2a8',p:'Rubber Fist',cd:18,sp:{n:1,a:0,v:13,r:9,d:2,pi:1,l:28,col:'#ff9a5a'}},
+{n:'Shade',c:350,h:'#15151f',s:'#2a2a3a',k:'#f0d0c0',a:2,p:'Crimson Flame (pierce)',cd:24,sp:{n:1,a:0,v:6,r:9,d:2,pi:1,l:90,col:'#ff2a2a'}},
+{n:'Luna',c:400,h:'#7a5af0',s:'#3a2a7a',k:'#ffe0d0',p:'Moon Beam fan x5',cd:30,sp:{n:5,a:1.5,v:7,r:5,d:1,col:'#d9c8ff'}},
+{n:'Baldo',c:450,h:'#ffe14a',s:'#ffe14a',k:'#ffd2a8',a:3,p:'Mega Punch',cd:30,sp:{n:1,a:0,v:8,r:16,d:3,pi:1,l:40,col:'#fff2a0'}},
+{n:'Titan',c:450,h:'#6a4a2a',s:'#8a5a2b',k:'#e0a878',p:'Quake Slam (area)',cd:50,sp:{sl:1,rg:220,d:2,col:'#caa46a'}},
+{n:'Noto',c:600,h:'#3b2a1e',s:'#e9e9ee',k:'#ffd2a8',a:5,p:'Doom Page (all)',cd:240,sp:{all:1,d:2,col:'#9a4dff'}},
+{n:'Saiyo',c:700,h:'#2a2a2a',s:'#ff8a1f',k:'#ffd2a8',a:2,p:'Spirit Blast',cd:36,sp:{n:1,a:0,v:10.5,r:10,d:3,pi:1,l:60,col:'#7ae6ff'}},
+{n:'Omni',c:500,h:'#2a2a2a',s:'#5aff7a',k:'#ffd2a8',p:'Alien Dial fan x7',cd:34,sp:{n:7,a:.8,v:8,r:5,d:1,col:'#5aff7a'}},
+{n:'Umbra',c:800,h:'#2a1a5a',s:'#1a0f3a',k:'#cfc0e8',a:2,p:'Shadow Army x4',cd:60,sp:{n:4,a:2,v:4,r:8,d:2,pi:1,l:150,col:'#8a5aff',g:1}},
+{n:'Ember',c:550,h:'#1a1a2a',s:'#2a2a6a',k:'#f0d0c0',a:2,p:'Giant Fire Orb',cd:34,sp:{n:1,a:0,v:6,r:18,d:3,l:60,col:'#ff5a1a'}},
+{n:'Mirage',c:650,h:'#2a1020',s:'#7a1a2a',k:'#f0d0c0',a:1,p:'Illusion Gaze (freeze all)',cd:300,sp:{all:1,d:0,fz:200,col:'#ff2a5a'}},
+{n:'Crow',c:400,h:'#1a1a1a',s:'#3a3a4a',k:'#ffd2a8',a:2,p:'Black Blade Dash',cd:70,sp:{x:'dash',col:'#aaaaaa'}},
+{n:'Aegis',c:300,h:'#ffd23f',s:'#e8e8f4',k:'#ffd2a8',p:'Spirit Shield (4s)',cd:360,sp:{x:'shield',col:'#7ad1ff'}},
+{n:'Medic',c:350,h:'#3ad17a',s:'#f4f4f4',k:'#ffd2a8',a:1,p:'Healing Light (+1 HP)',cd:420,sp:{x:'heal',col:'#7dff9a'}},
+{n:'Sky',c:250,h:'#7ad1ff',s:'#ffffff',k:'#ffd2a8',p:'Sky Leap (super jump)',cd:40,sp:{x:'boost',col:'#ffffff'}},
+{n:'Meteor',c:700,h:'#ff5a2a',s:'#4a1a1a',k:'#ffd2a8',a:2,p:'Meteor Rain',cd:150,sp:{x:'rain',d:3,col:'#ff7a2a'}},
+{n:'Berserk',c:900,h:'#8a1a1a',s:'#c43a3a',k:'#e0a878',a:3,p:'Berserk Rage (5s)',cd:720,sp:{x:'berserk',col:'#ff2a2a'}},
+{n:'Monarch',c:1200,h:'#1a0a3a',s:'#2a1a5a',k:'#cfc0e8',a:2,p:'Domain (all + freeze)',cd:300,sp:{all:1,d:3,fz:90,col:'#9a4dff'}},
+{n:'Sage',c:450,h:'#ffd27a',s:'#c4793a',k:'#ffd2a8',a:1,p:'Triple Orbs',cd:28,sp:{n:3,a:2.5,v:5,r:9,d:2,pi:1,l:70,col:'#ffd27a'}},
+{n:'Slayer',c:400,h:'#3a7ad0',s:'#1a3a5a',k:'#ffd2a8',a:2,p:'Water Slash x2',cd:20,sp:{n:2,a:3,v:8.5,r:14,d:2,pi:1,col:'#3aa0ff'}},
+{n:'Gear',c:500,h:'#bbbbbb',s:'#555a66',k:'#ffd2a8',a:5,p:'Machine Gun (rapid)',cd:5,sp:{n:1,a:0,v:11,r:4,d:1,col:'#ffffff'}},
+{n:'Nova',c:1000,h:'#ff74d4',s:'#552b9b',k:'#ffe1f5',a:6,p:'Starfall Burst',cd:90,sp:{n:9,a:1.05,v:7,r:8,d:2,col:'#ff9ce9',pi:1,l:80}},
+{n:'Kitsune',c:1150,h:'#ff9b48',s:'#8d2e27',k:'#ffe0bf',a:7,p:'Spirit Foxfire',cd:72,sp:{n:5,a:0.72,v:8,r:9,d:2,col:'#ffb04d',fz:35,l:90}},
+{n:'Auron',c:1300,h:'#ffe36e',s:'#b47b26',k:'#fff5bf',a:8,p:'Solar Breaker',cd:110,sp:{sl:1,rg:260,d:5,col:'#fff0a0'}},
+{n:'Eclipse',c:1500,h:'#a58aff',s:'#17142f',k:'#e6dcff',a:9,p:'Eclipse Nova',cd:150,sp:{all:1,d:4,fz:100,col:'#a58aff'}}
+];
+CH.forEach(c=>{if(c.c)c.c=Math.round(c.c*3/50)*50});
+const BN=['Slime King','Hill Drake','Gale Wyrm','Mossy Guardian','Cave Bat King','Crystal Beast','Echo Fiend','Gem Golem','Dune Drake','Cactus Tyrant','Mirage Wraith','Sand Guardian','Frost Fang','Ice Titan','Blizzard Wyrm','Frost Warden','Ember Knight','Magma Beast','Ash Lord','DRACKY','Storm Roc','Thunder Colossus','Cloud Emperor','Void Shade','SHADOW KING','CELESTIAL KITSUNE','ABYSSAL DRAGON','CROWN EATER'];
+const STORY=[
+['Sunny Meadows','The colors are fading from Pip’s home village. Beneath the old fountain, Pip discovers the first broken shard of the Crown of Colors.','Kaze sends a warning: the colors were not stolen by an ordinary monster. A damaged spell is spreading from the old royal road, and someone is guiding it.','The Slime King has absorbed the village colors. Pip defeats it and frees the first shard, but a distant shadow watches from the hills.','Color returns to the flowers and rooftops. Pip promises the villagers he will find the source of the curse. The shadow on the hill quietly turns toward the old royal castle.'],
+['Hilltop Hop','On the broken hill road, Pip meets Kaze, a young fighter who set out alone to protect his village. The old bridge is falling apart under a trail of dark mist.','Kaze recognizes the mark on the mist: it belongs to the royal family that once protected these roads. He joins Pip, determined to learn why the king’s crest now spreads fear.','The Hill Drake blocks the bridge, convinced that no one should approach the abandoned royal route. Pip defeats it without destroying the bridge.','The two heroes cross together. Beneath the bridge they find an old royal emblem—and a faded portrait of a smiling king holding a little girl’s hand.'],
+['Windy Orchard','The orchard is silent. Even the wind seems afraid to move through the trees. Pip discovers that the roots are wrapped in thin strands of shadow magic.','An elderly gardener remembers the king’s annual festival here. He planted a tree for every child and promised that no one would be forgotten. Kaze wonders what could turn such a king into this.','The Gale Wyrm stirs up a violent storm, trying to drive the heroes away from the orchard’s oldest tree.','The orchard is safe again. Inside the oldest tree, Pip finds a royal photograph: the king, his daughter Mira, and a kingdom full of color before the tragedy.'],
+['Mossy Guardian','Deep inside a moss-covered temple, a stone guardian sleeps with a Crown symbol glowing on its chest. The temple doors open only when Pip approaches.','An inscription explains that the Crown was created to share color and hope—not to control people. Gale, a royal archive seeker, appears and offers to translate the older runes.','The Mossy Guardian mistakes Pip for a thief and challenges him to prove his intentions. Pip wins without harming the ancient protector.','The guardian gives Pip a blue Crown fragment. Before returning to sleep, it warns that power without compassion can become a prison.'],
+['Glow Caverns','The crystals in the caverns repeat a lullaby that Pip has never heard, yet somehow recognizes. Gale says it was once sung in the royal palace.','Gale reveals that the king turned to forbidden magic after a terrible storm took his daughter Mira. He was trying to reverse a loss that no spell could undo.','The Cave Bat King guards the deepest crystal chamber, where the royal lullaby is strongest.','A warm image of Mira appears in the crystal light. Pip realizes that the Shadow King’s darkness may have begun with grief—not hatred.'],
+['Crystal Depths','In a chamber beneath the caverns, Pip finds the king’s cracked royal seal. It still holds a memory from the night the storm struck.','The memory shows Mira guiding villagers to safety while the king tries to reach her through the storm. He saved many people, but Mira was lost. The king never forgave himself.','The Crystal Beast protects the memory, fearing that anyone who sees it will use the king’s pain against him.','Pip refuses to erase the memory. He and Kaze agree that grief deserves compassion, but it cannot justify hurting an entire kingdom.'],
+['Whisper Tunnels','The tunnels echo with each traveler’s deepest fear. Kaze hears the voice of his old village telling him he will fail again.','Kaze admits that he left because he was afraid of being unable to protect the people he loved. Gale reminds him that courage means choosing to help even when success is uncertain.','The Echo Fiend twists familiar voices into frightening illusions, trying to turn the friends against one another.','The fiend fades and reveals a secret: the king still listens for Mira’s voice every night. Pip decides they must reach him before sorrow consumes what remains of him.'],
+['Gem Golem','In the jewel city, residents hide their bright clothes beneath gray cloaks. The Shadow Army has taught them that showing color makes them targets.','Gale gathers the citizens and asks them to stand together. Pip explains that the Crown was made from every color, and no single person should own its light.','The Gem Golem seals the city gate, following an old order to keep all color inside the walls.','The citizens reveal their colors again. The city lights up, and its people give Pip a map pointing toward the Golden Desert.'],
+['Dune Run','A royal caravan lies buried beneath the desert sand. Pip uncovers a travel journal belonging to one of the king’s old messengers.','The journal says the king gathered the seven colors after Mira’s accident, hoping their combined power could bring her back. The final page warns that the Crown was never meant to reverse death.','The Dune Drake rises from a sandstorm and blocks the route to the canyon. Pip must cross the shifting dunes to reach it.','The heroes recover the map’s missing page. It points toward Frost Peaks, where the king’s last attempt to save Mira began.'],
+['Cactus Canyon','The Shadow Army has sealed the wells in Cactus Canyon. Families are running out of water, and the village’s color lanterns have gone dark.','Pip and Kaze help the villagers reopen the old water channels. A local elder remembers that the king once ordered these wells built for every traveler, rich or poor.','The Cactus Tyrant guards the main well and attacks anyone who approaches its controls.','The water flows again. The villagers give Pip a royal locket that once belonged to Mira, hoping it will help him reach the king’s heart.'],
+['Mirage Mile','Across the shimmering desert, Pip keeps seeing Mira’s silhouette in the distance. Each time he gets close, it dissolves into smoke.','The locket plays a faint recording: Mira asking her father to let her go and keep protecting the people. The message is incomplete, but it is real.','The Mirage Wraith uses false memories to confuse Pip, showing him visions of friends turning away from him.','Pip holds onto the locket and sees through the illusion. The king has not accepted Mira’s loss, and the spell is built around that refusal.'],
+['Sand Guardian','At an ancient desert gate, a guardian asks Pip whether he has come to take revenge on the king. The gate will not open for someone driven only by anger.','Pip answers that he intends to restore the colors and protect the people. He will ask the king to answer for his actions, but he will not mistake revenge for justice.','The Sand Guardian tests Pip’s patience and resolve in a controlled duel.','The guardian opens the gate and gives the heroes a route north. It reminds them that mercy is difficult—but it must never mean allowing harm to continue.'],
+['Frosty Trail','The trail to Frost Peaks is frozen solid. Even the old royal bell is trapped beneath a sheet of ice.','When Pip rings the bell, it plays the final notes of Mira’s farewell. The sound reveals a hidden message left by the king before he vanished.','Frost Fang attacks from beneath the frozen bridge, trying to silence the bell forever.','The bell rings across the valley. Its hidden message points to a memory palace at the summit, where the truth of Mira’s final moments remains.'],
+['Ice Summit','At the summit stands a palace made from the king’s frozen memories. Every corridor shows a different moment from his life with Mira.','The clearest memory reveals that Mira chose to guide villagers to safety during the storm. The king reached the village too late and blamed himself, even though Mira had made her own brave choice.','The Ice Titan guards the palace entrance, believing that the memory must remain frozen forever.','Pip understands that the king is trapped in guilt. He promises to help him face the truth, while still protecting everyone harmed by the curse.'],
+['Blizzard Bridge','A blizzard sweeps across the bridge as the Shadow Army attacks from behind. Kaze and Gale lead the trapped travelers toward shelter.','The friends realize the king’s sorrow has become a punishment for people who had nothing to do with the tragedy. They agree that saving him cannot come at the cost of the kingdom.','The Blizzard Wyrm tears at the bridge supports, forcing Pip to defend the crossing before it collapses.','The bridge holds. The rescued travelers share a royal route map that leads to the old Lava Castle, where the king’s commanders still wait.'],
+['Frost Warden','The final ice fortress is guarded by the Frost Warden, once the king’s most trusted captain. He recognizes the royal locket and lowers his weapon.','The captain explains that the king first tried to remove every color to stop conflict and loss. The forbidden spell then fed on his grief and began controlling him.','The Frost Warden challenges Pip—not to test strength, but to see whether he can remain calm when provoked.','The captain finally stands aside. He gives Pip the route to the Ember Halls and asks him to remind the king of the promise he made to protect everyone.'],
+['Ember Halls','In the Lava Castle, old soldiers still wait for orders from a king they barely recognize. The halls are warm, but every banner has turned black.','Pip tells the soldiers that their king once built shelters, roads, and hospitals for ordinary people. Some soldiers remember and decide to help the heroes.','The Ember Knight, the last loyal guard, refuses to abandon the throne room without a fight.','After the battle, the knight lays down his weapon. “Do not destroy him,” he says. “Remind him who he was—and make him face what he has done.”'],
+['Magma Run','A red Crown fragment lies beyond rivers of lava. The heat grows stronger as Pip approaches the castle’s outer shield.','Gale explains that the king mistook grief for a source of power. He shut out every friend who tried to help him, until the shadow spell became the only voice he trusted.','The Magma Beast attacks among falling rocks and bursts of lava, guarding the fragment from anyone who might weaken the castle.','Pip recovers the red fragment. The Shadow Castle’s shield flickers, revealing a path through the ash fields.'],
+['Ash Gauntlet','The ash-covered courtyard is empty except for the king’s abandoned throne. One candle still burns in the window of Mira’s old room.','An elderly soldier says the king lights that room every night. He stopped listening to his people, but he never stopped missing his daughter.','The Ash Lord rises from the courtyard dust and blocks the road to the castle.','Pip promises to stop the king’s spell and give him a chance to make things right—but he will not let the king hurt anyone else.'],
+["Dracky's Keep",'Inside the ruined keep, Pip finds Dracky, a young dragon hiding from the king’s magic. Dracky is frightened of the huge form the spell sometimes forces him to take.','Pip tells Dracky that fear does not make him a monster. Gale helps him breathe slowly and remember the things he liked before the spell changed him.','Dracky’s enchanted giant form awakens during the fight. Pip survives the challenge and helps him regain control without treating him as an enemy.','Dracky joins the team and offers to carry them to the Sky Ruins. For the first time, the heroes have a friend who knows the castle’s hidden paths.'],
+['Sky Harbor','The sky harbor is filled with grounded royal airships. They once connected distant islands, carrying medicine, letters, and families home.','The harbor captain remembers how the king built the fleet so no island would be forgotten. After Mira’s death, he ordered every ship grounded because he feared losing anyone else.','The Storm Roc attacks the harbor and tries to tear the old airships from their moorings.','The fleet rises again. From above the clouds, the heroes finally see the Shadow Castle—and a faint light shining from Mira’s tower.'],
+['Storm Spires','Lightning runs through the tall spires, carrying a message in the king’s own voice: “Stop me before I forget who I am.”','Kaze says that helping the king does not mean ignoring the harm he caused. The team agrees to protect the kingdom first, then give the king a chance to take responsibility.','The Thunder Colossus draws power from the storm and challenges the heroes at the highest spire.','The storm begins to weaken. Gale discovers that Mira left one final memory inside the Cloud Kingdom, just beyond the castle gates.'],
+['Cloud Kingdom','The Cloud Kingdom still remembers the king as a generous ruler. Its people keep small lanterns lit in honor of the festivals he once held for every child.','Mira’s final memory appears: she asks her father to keep living, help the people, and let the world shine again. Pip knows this is the message the king must hear.','The Cloud Emperor blocks the way, fearing the heroes will bring the Shadow King’s curse to his people. When Pip explains their mission, the emperor agrees to test their resolve.','The Cloud Kingdom shares its light and opens the route to the Void Throne. The heroes prepare for their first meeting with the king himself.'],
+['The Void Throne','At the Void Throne, the Shadow King finally appears. His crown is cracked, his armor is worn, and his eyes carry the exhaustion of years spent refusing to grieve.','The king admits that he drained the colors because he believed a colorless world could never suffer another loss. Pip tells him that a world without joy is not a world protected.','The Void Shade, a creature formed from the king’s regret, rises to keep him from facing the truth. Pip defeats the shade without striking the king.','The king does not ask to be forgiven. He gives Pip the key to the Rune Labyrinth and agrees to face the memories he has hidden from for so long.'],
+['ULTIMATE: Rune Labyrinth','At the heart of the labyrinth stand three Runestones: Love, Regret, and Hope. Each holds a memory the Shadow King sealed away when he broke the Crown.','The runes awaken in order. The king remembers Mira choosing to save the villagers, and finally understands that her courage—not his guilt—should guide him. He asks Pip to stop him if the darkness takes control again.','The Shadow King becomes wrapped in the last armor of the curse. This final battle is a test of control, not destruction: Pip must break the spell and protect the king from its power.','The Crown is restored. The king admits the harm he caused and promises to help rebuild the kingdom. Mira’s final message echoes through every color: “Let the world shine again.” The Shadow King begins the long work of making things right.'],
+['SECRET: Starfall Shrine','A hidden constellation appears above the restored kingdom. Pip follows its light to a shrine that only opens for a hero carrying the Crown’s true colors.','A forgotten star spirit explains that the Crown once guarded three ancient rifts. Their keepers were sealed away when the king’s grief cracked the Crown.','The Celestial Kitsune tests Pip with mirrored images and starfire, challenging the hero to trust their own heart.','The shrine gives Pip a Star Sigil. The spirit warns that the next rift holds a dragon whose flame can burn memories themselves.'],
+['SECRET: Dragon Abyss','Below the old volcano, Pip discovers a world where rivers of blue fire flow beneath a broken sky. The Abyssal Dragon has been feeding on the last sparks of the Crown.','Kaze and Gale send a message through the Star Sigil: the dragon is not evil, but it has been twisted by a fragment of the same curse. Pip vows to free it.','The Abyssal Dragon unleashes waves of fire and dives through the cavern roof. Pip must dodge its aimed blasts and strike when it lands.','The dragon’s flame turns gentle. It gives Pip the Ember Sigil and reveals a final rift hidden beneath the Crown’s first resting place.'],
+['SECRET: Crown Eater’s Rift','The final rift is older than the kingdom. At its center waits the Crown Eater, a creature born from the Crown’s discarded darkness.','Mira’s final memory appears beside Pip. She reminds the hero that light is not the absence of darkness; it is the choice to protect one another.','The Crown Eater shifts between forms and attacks from every side. Pip must use every skill, every ally, and the Ultimate Power to survive.','The Crown Eater dissolves into harmless sparks. The three Sigils become part of the restored Crown, unlocking a peaceful epilogue: the kingdom can finally begin again.']
+];
+let storyFlags={mid:false,boss:false},storyAfter=null;
+function showStory(phase,after=null){
+ const seen=sv.storySeen[lv]||(sv.storySeen[lv]={});
+ if(seen[phase]){if(after)after();return false;}
+ seen[phase]=true;save();
+ const a=STORY[lv]||STORY[0];
+ const names={intro:['CHAPTER OPENING',a[1]],mid:['MEMORY FRAGMENT',a[2]],boss:['BOSS ENCOUNTER',a[3]],outro:['CHAPTER ENDING',a[4]]};
+ const q=names[phase]||names.intro;
+ $('story-chapter').textContent=(lv>=25?'SECRET CHAPTER ':'CHAPTER ')+String(lv+1).padStart(2,'0')+' · '+NM[lv].toUpperCase();
+ $('story-phase').textContent=q[0];$('story-heading').textContent=phase==='intro'?a[0]:phase==='mid'?'A Memory Revealed':phase==='boss'?(lv===24?'The Shadow King':'The Guardian Appears'):'A New Hope';
+ $('story-line').textContent=q[1];
+ const speaker=phase==='boss'?BN[lv]:phase==='mid'?(lv%3===0?'GALE':lv%3===1?'KAZE':'PIP'):(phase==='outro'?'PIP':'PIP');
+ $('story-speaker').textContent=speaker;
+ $('story-silhouette').textContent=phase==='boss'?(lv===24?'SK':lv>=25?'✦':'⚔'):phase==='outro'?'P':(phase==='mid'?(speaker==='GALE'?'G':speaker==='KAZE'?'K':'M'):'P');
+ $('story-silhouette').className='story-silhouette '+(phase==='boss'?(lv===24?'story-char-shadow':'story-char-boss'):phase==='mid'?'story-char-'+speaker.toLowerCase():'story-char-pip');
+ $('story-art').style.background=['linear-gradient(135deg,#2b7a54,#17385b 55%,#30265c)','linear-gradient(135deg,#253d78,#151a45 55%,#51336e)','linear-gradient(135deg,#70352f,#211b43 55%,#582f4b)','linear-gradient(135deg,#433b7b,#151a45 55%,#1b5c65)'][lv%4];
+ $('story-progress').textContent=lv>=25?'SECRET RIFT '+(lv-24)+' / 3':'LEVEL '+(lv+1)+' / 25';
+ storyAfter=after;state='story';show('story');
+}
+
+
+function gc(n){
+const amount=(P&&P.doubleCoin>0)?n*2:n;
+coins+=amount;sv.wal+=amount;sv.missions.coins+=amount;
+}
+
+function ultimate(){
+ if(state!=='play'||!P)return;
+ if(P.ult<100){pop(P.x+P.w/2,P.y-24,'ULTIMATE '+Math.floor(P.ult)+'%');return}
+ P.ult=0;P.inv=Math.max(P.inv,110);P.star=Math.max(P.star,45);
+ const col=CH[sv.ch].h;
+ for(const e of ens){if(e.dead||Math.abs(e.x-P.x)>560)continue;dmg(e,e.t==='b'?14:99);if(e.t==='b')e.fz=65;}
+ burst(P.x+P.w/2,P.y+P.h/2,col,72,10);burst(P.x+P.w/2,P.y+P.h/2,'#fff',28,7);sfx('pow');pop(P.x+P.w/2,P.y-36,'ULTIMATE BURST!');
+}
+
+function fire(){
+const p=P,c=CH[sv.ch],s=c.sp;
+if(p.cdt>0||(sv.ch==0&&p.hp<3))return;
+p.cdt=c.cd;sfx('fire');
+if(s.x){
+const x=s.x;
+if(x=='heal'){if(p.hp<3){setHp(p.hp+1);pop(p.x,p.y-20,'+HP')}else score+=500}
+else if(x=='shield')p.inv=240;
+else if(x=='dash'){p.dash=14;p.star=Math.max(p.star,30)}
+else if(x=='boost'){p.vy=-15;p.jc=1;p.dj=0}
+else if(x=='berserk')p.star=300;
+else if(x=='rain'){for(const e of ens)if(!e.dead&&Math.abs(e.x-p.x)<500)fbs.push({x:e.x+e.w/2,y:e.y-220,vx:0,vy:9,r:12,d:s.d,pi:1,col:s.col,l:40,s:1})}
+burst(p.x+p.w/2,p.y+p.h/2,s.col,25,5);return;
+}
+if(s.all){
+for(const e of ens)if(!e.dead&&Math.abs(e.x-p.x)<500){if(s.d)dmg(e,s.d);if(s.fz)e.fz=s.fz}
+burst(p.x,p.y,s.col,30,6);return;
+}
+if(s.sl){
+for(const e of ens)if(!e.dead&&Math.abs(e.x-p.x)<s.rg&&Math.abs(e.y-p.y)<120)dmg(e,s.d);
+burst(p.x+p.w/2,p.y+p.h,s.col,30,6);return;
+}
+for(let i=0;i<s.n;i++)fbs.push({x:p.x+p.w/2+p.f*10,y:p.y+p.h/2,vx:p.f*s.v,vy:(i-(s.n-1)/2)*s.a,r:s.r,d:s.d,pi:s.pi,fz:s.fz,col:s.col,l:s.l||120,s:!s.g});
+}
+
+const rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+
+function gen(n){
+const D=sv.df,R=rng(n*977+13+(window.RS|0)),W=150+n*8,m=[];
+for(let y=0;y<15;y++)m.push(new Array(W).fill(0));
+const ct={},en=[],co=[],keys=[],checkpoints=[],isBossLevel=true;
+const gd=new Array(W).fill(1),ri=(a,b)=>a+(R()*(b-a+1)|0);
+
+for(let x=14;x<W-34;){
+if(R()<0.15+n*0.015+[-0.05,0,0.03][D]){
+const w=ri(2,3+(n>>3));
+for(let i=0;i<w;i++)gd[x+i]=0;
+x+=w+ri(3,5);
+}else x++;
+}
+
+for(let x=0;x<W;x++){
+if(gd[x]){m[13][x]=1;m[14][x]=1}else co.push({x:x*T+16,y:10*T});
+}
+
+
+
+for(let x=14;x<W-36;x+=ri(5,10)){
+const r=ri(8,10),l=ri(2,4);
+for(let i=0;i<l;i++){
+if(m[r][x+i])continue;
+const q=R();m[r][x+i]=q<0.3?3:2;
+if(q<0.3){const p=R();ct[(x+i)+','+r]=p<0.3?'c':p<0.5?'m':p<0.7?'f':p<0.85?'st':'mg'}
+co.push({x:(x+i)*T+16,y:(r-1)*T+16});
+}
+}
+
+for(let x=16;x<W-36;x+=ri(10,16))for(let i=0;i<4;i++)if(gd[x+i]&&!m[12][x+i])co.push({x:(x+i)*T+16,y:11*T+16});
+
+for(let k=0;k<2;k++){
+const x=ri(30+k*50,60+k*50);
+if(gd[x]&&gd[x+6]&&!m[9][x]&&!m[9][x+1]){
+m[9][x]=5;
+for(let i=1;i<=4;i++){m[5][x+i]=2;co.push({x:(x+i)*T+16,y:4*T+16})}
+if(k){m[5][x+5]=3;ct[(x+5)+',5']='l'}
+}
+}
+
+const pool=['w'];
+if(n>0)pool.push('w','j');
+if(n>1)pool.push('f');
+if(n>2)pool.push('a','j');
+if(n>4)pool.push('a','f');
+if(n>6)pool.push('r','g','z');
+if(n>9)pool.push('a','k','g','z','r','s','q');
+
+for(let x=24;x<W-38;x+=Math.max(3,ri(5,10)-(n>>1)+[2,0,-2][D])){
+if(!(gd[x]&&gd[x+1]&&gd[x-1]))continue;
+if(m[12][x]===8)continue;
+const t=pool[ri(0,pool.length-1)];
+en.push({t,x:x*T,y:t=='f'||t=='g'?ri(6,9)*T:11*T});
+}
+
+if(isBossLevel){
+for(let x=W-34;x<W-5;x++){m[13][x]=1;m[14][x]=1;m[12][x]=0}
+en.push({t:'b',x:(W-22)*T,y:9*T});
+}
+
+for(let y=3;y<13;y++)m[y][W-12]=6;
+
+if(n===24){
+// A long, hand-built rune puzzle course. Three switches must be activated in order.
+for(let y=0;y<15;y++)m[y].fill(0);
+en.length=0;co.length=0;keys.length=0;checkpoints.length=0;
+for(let x=0;x<W;x++){m[13][x]=1;m[14][x]=1;if(x%7===2)co.push({x:x*T+16,y:11*T+16})}
+// stepping platforms and rune pedestals
+for(const [x,y,len] of [[18,10,5],[48,9,6],[88,10,5],[118,8,7],[158,10,6],[190,9,6],[240,10,6],[275,8,7]])
+ for(let j=0;j<len;j++)m[y][x+j]=2;
+const switches=[32,104,188],doors=[72,148,226];
+for(let i=0;i<3;i++){
+ m[12][switches[i]]=9;
+ for(let y=9;y<=12;y++)m[y][doors[i]]=10;
+}
+// final boss chamber and exit gate
+for(let x=W-34;x<W-5;x++)m[13][x]=m[14][x]=1;
+en.push({t:'b',x:(W-22)*T,y:9*T});
+co.push({x:(W-42)*T+16,y:10*T+16},{x:(W-39)*T+16,y:10*T+16},{x:(W-36)*T+16,y:10*T+16});
+}
+for(let y=3;y<13;y++)m[y][W-12]=6;
+return{m,ct,en,co,keys,checkpoints,W,th:n===24?6:n>>2,fx:(W-5)*T,switches:n===24?[32,104,188]:[],doors:n===24?[72,148,226]:[]};
+}
+
+const ES={w:[28,26,1,0.75],j:[28,28,1,1.0],f:[30,22,1,0],a:[30,30,2,0.55],b:[82,76,0,1.05],r:[28,28,1,0.4],g:[28,28,1,0.6],k:[34,28,2,0.45],z:[30,24,2,0.4],s:[30,34,2,0.55],q:[38,34,4,0.65]};
+
+function mkE(e){
+const s=ES[e.t],h=e.t=='b'?Math.round(26+lv*2.2+[0,8,16][sv.df]):8+lv+[-2,2,6][sv.df];
+return{...e,w:s[0],h:s[1],hp:e.t=='b'?h:s[2]+(lv>>2),mh:h,sp:s[3]*[0.8,1,1.2][sv.df]*(1+lv*0.04),vx:0,vy:0,d:-1,ox:e.x,oy:e.y,ph:Math.random()*6,jt:50,at:0,fl:0,dead:0,dt:0,og:0};
+}
+
+const sol=(x,y)=>{if(y<0||y>=15)return false;if(x<0||x>=L.W)return true;const t=M[y][x];return t>0&&t<5||t==6||t==8};
+
+function mv(o){
+const h={};o.og=0;o.x+=o.vx;
+let x0=o.x/T|0,x1=(o.x+o.w-0.01)/T|0,y0=o.y/T|0,y1=(o.y+o.h-0.01)/T|0;
+for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(sol(tx,ty)){
+if(o.vx>0)o.x=tx*T-o.w;else if(o.vx<0)o.x=(tx+1)*T;
+o.vx=0;h.w=1;
+}
+o.y+=o.vy;x0=o.x/T|0;x1=(o.x+o.w-0.01)/T|0;y0=o.y/T|0;y1=(o.y+o.h-0.01)/T|0;
+let hd=[];
+for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){
+const t=M[ty]?M[ty][tx]:0;
+if(sol(tx,ty)||(o.isP&&o.vy<0&&t==5)){
+if(o.vy>0){o.y=ty*T-o.h;o.og=1}
+else if(o.vy<0){o.y=(ty+1)*T;hd.push([tx,ty])}
+o.vy=0;
+}
+}
+if(o.isP&&hd.length){
+const c=o.x+o.w/2;
+hd.sort((a,b)=>Math.abs(a[0]*T+16-c)-Math.abs(b[0]*T+16-c));
+hitB(...hd[0]);
+}
+return h;
+}
+
+const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+
+function burst(x,y,c,n,s=3){
+for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-0.5)*s*2,vy:(Math.random()-0.8)*s*2,l:30+Math.random()*20|0,c,s:2+Math.random()*3});
+}
+const pop=(x,y,t)=>parts.push({x,y,vx:0,vy:-1,l:45,tx:t});
+
+function hitB(tx,ty){
+const t=M[ty][tx];bumps[tx+','+ty]=8;const bx=tx*T;
+for(const e of ens)if(!e.dead&&e.x<bx+T&&e.x+e.w>bx&&Math.abs(e.y+e.h-ty*T)<6)kill(e,1);
+if(t==2){
+if(P.hp>1){M[ty][tx]=0;sfx('stomp');burst(bx+16,ty*T+16,TH[L.th].b,10,4);score+=50}
+}else if(t==3||t==5){
+M[ty][tx]=4;let c=L.ct[tx+','+ty]||'c';
+if(c=='m'&&P.hp>1)c='f';
+if(c=='c'){gc(1);score+=100;sfx('coin');pop(bx+8,ty*T-8,'+1');burst(bx+16,ty*T,'#ffd23f',6)}
+else{sfx('pow');items.push({t:c=='m'?'m':c=='f'?'fl':c=='s'?'st':c=='mg'?'mg':'life',x:bx+4,y:ty*T-28,w:24,h:24,vx:0,vy:-6,d:1})}
+}
+}
+
+function setHp(v){
+const nh=v>1?42:30,nw=v>1?28:22;
+P.y+=P.h-nh;P.x+=(P.w-nw)/2;P.h=nh;P.w=nw;P.hp=v;
+}
+
+function hurt(){
+if(P.inv>0||P.star>0||state!='play')return;
+if(P.hp>1){setHp(P.hp-1);P.inv=[110,75,50][sv.df];sfx('hit');P.vy=-6}else die();
+}
+
+function die(){
+if(state!='play')return;
+if(P.cpActive){
+P.x=P.cpX;P.y=P.cpY;P.vx=0;P.vy=0;P.hp=2;setHp(2);P.inv=60;P.cpActive=false;
+sfx('pow');burst(P.x,P.y,'#3ac84a',20,5);pop(P.x,P.y-20,'RESPAWN!');
+return;
+}
+state='dying';dt=0;P.vy=-11;P.vx=0;sfx('die');
+}
+
+function kill(e,fly){
+if(e.dead)return;
+e.dead=fly?2:1;e.dt=0;
+if(fly){e.vy=-8;e.vx=P.f*2}
+sfx('stomp');
+const v=e.t=='b'?2000:e.t=='a'?200:100;
+score+=v;pop(e.x,e.y-10,'+'+v);burst(e.x+e.w/2,e.y+e.h/2,'#fff',10,4);
+sv.missions.enemies++;
+if(P)P.ult=Math.min(100,(P.ult||0)+(e.t=='b'?38:8));
+if(e.t=='b'){P.key=1;pop(e.x,e.y-30,'BOSS DOWN! GATE KEY!');burst(e.x+30,e.y+30,'#ffd23f',40,6)}
+}
+
+function dmg(e,n){
+e.hp-=n;e.fl=10;
+if(e.hp<=0)kill(e);else{sfx('stomp');burst(e.x+e.w/2,e.y,'#fff',6)}
+}
+
+function start(n,fresh){
+n=Math.max(0,Math.min(27,n|0));lv=n;
+if(fresh||!window.RS)window.RS=Math.random()*1e9|0;
+L=gen(n);M=L.m;
+if(fresh){lives=[4,2,2][sv.df];score=0;coins=0}
+P={x:2*T,y:10*T,w:22,h:30,vx:0,vy:0,f:1,hp:1,og:0,jc:0,coy:0,jb:0,inv:0,star:0,key:0,sp:0,dj:0,nk:0,cdt:0,isP:1,cpActive:false,cpX:0,cpY:0,magnet:0,doubleCoin:0,puzzleStep:0,pzCooldown:0,ult:0};
+if(sv.df==0)setHp(2);
+ens=L.en.map(mkE);items=[];fbs=[];parts=[];bumps={};C=L.co.map(c=>({...c}));Ks=L.keys.map(c=>({...c}));cam=0;state='play';st=0;pj=0;px=0;storyFlags={mid:false,boss:false};show('none');if(lv===24)pop(400,145,'SOLVE RUNES IN ORDER: 1 → 2 → 3');if(!((sv.storySeen[lv]||{}).intro))showStory('intro');
+}
+
+function pl(){
+const p=P,k=kk,d=(k.r?1:0)-(k.l?1:0),speedScale=sv.speed/100;
+if(p.dash>0){p.dash--;p.vx=p.f*10*speedScale}
+else{p.vx=Math.max(-3.8*speedScale,Math.min(3.8*speedScale,p.vx+d*0.45*speedScale))}
+if(!d)p.vx*=0.82;
+if(Math.abs(p.vx)<0.1)p.vx=0;
+if(d)p.f=d;
+
+if(pj){p.jb=7;pj=0}
+if(p.og){p.coy=6;p.jc=0;p.sp=0;p.dj=0}else{if(p.coy>0)p.coy--;if(!p.coy&&p.jc==0)p.jc=1}
+
+if(p.jb>0){
+p.jb--;
+if(p.coy>0&&p.jc==0){p.vy=-11.5;p.jc=1;p.coy=0;p.jb=0;sfx('jump')}
+else if(!p.coy&&p.jc==1){p.vy=-10.5;p.jc=2;p.dj=1;p.sp=0.01;p.jb=0;sfx('jump');burst(p.x+p.w/2,p.y+p.h,'#fff',6,2)}
+}
+if(!k.j&&p.vy<-3.5)p.vy*=0.86;
+if(p.dj){p.sp+=0.35;if(p.sp>6.28)p.dj=0}
+
+p.vy=Math.min(p.vy+GR,12);mv(p);
+if(p.cdt>0)p.cdt--;if(px){px=0;fire()}
+if(p.inv>0)p.inv--;if(p.star>0)p.star--;if(p.magnet>0)p.magnet--;if(p.doubleCoin>0)p.doubleCoin--;
+if(p.y>VH+40){die();return}
+
+if(p.magnet>0){
+for(const c of C)if(!c.g){
+const dx=(p.x+p.w/2)-c.x,dy=(p.y+p.h/2)-c.y,dist=Math.sqrt(dx*dx+dy*dy);
+if(dist<250){c.x+=(dx/dist)*6;c.y+=(dy/dist)*6}
+}
+}
+
+for(const c of C)if(!c.g&&Math.abs(c.x-p.x-p.w/2)<20&&Math.abs(c.y-p.y-p.h/2)<(p.h/2+10)){
+c.g=1;gc(1);P.ult=Math.min(100,(P.ult||0)+1);score+=50;sfx('coin');burst(c.x,c.y,'#ffd23f',5,2);
+if(coins%50==0){lives++;sfx('pow');pop(p.x,p.y-20,'1UP!')}
+}
+
+for(const k of Ks)if(!k.g&&ov(p,{x:k.x,y:k.y,w:20,h:24})){
+k.g=1;p.key=1;sfx('pow');pop(k.x,k.y,'KEY!');
+}
+
+const sy=(p.y+p.h-6)/T|0;
+for(let tx=(p.x+4)/T|0;tx<=(p.x+p.w-4)/T|0;tx++)if(M[sy]&&M[sy][tx]==7&&p.y+p.h>sy*T+12)hurt();
+if(state!='play')return;
+
+const dx=(p.x+p.w+3)/T|0;
+const bossAlive=ens.some(e=>e.t=='b'&&!e.dead);
+if(M[10]&&M[10][dx]==6&&p.x+p.w+3>dx*T){
+ if(p.key&&!bossAlive){for(let y=3;y<13;y++)M[y][dx]=0;sfx('pow');burst(dx*T+16,10*T,'#ffd23f',25,5)}
+ else if(p.nk<=0){p.nk=70;pop(p.x,p.y-20,bossAlive?'DEFEAT THE BOSS!':'GET THE GATE KEY!')}
+}
+if(p.nk>0)p.nk--;
+// Ultimate rune puzzle: activate the three glowing runes in the displayed order.
+if(lv===24&&p.puzzleStep<3&&p.pzCooldown<=0){
+ const sx=L.switches||[],step=p.puzzleStep;
+ for(let i=0;i<sx.length;i++){
+  const rx=sx[i]*T;
+  if(p.x+p.w>rx&&p.x<rx+T&&Math.abs((p.y+p.h)-13*T)<22){
+   if(i===step){
+    p.puzzleStep++;p.pzCooldown=70;sfx('pow');burst(rx+16,12*T,'#c7a5ff',22,4);pop(rx+16,11*T,'RUNE '+(i+1)+' / 3!');
+    const door=L.doors[i];for(let y=9;y<=12;y++)M[y][door]=0;
+    if(p.puzzleStep===3)pop(p.x+80,p.y-35,'ALL RUNES! THE RUNE TITAN AWAKENS!');
+   }else{p.puzzleStep=0;p.pzCooldown=70;sfx('hit');pop(rx+16,11*T,'WRONG ORDER! RESET!');for(let j=0;j<(L.doors||[]).length;j++)for(let y=9;y<=12;y++)M[y][L.doors[j]]=10;}
+  }
+ }
+}
+if(p.pzCooldown>0)p.pzCooldown--;
+
+for(const i of items){
+if(!i.g&&ov(p,i)){
+i.g=1;sfx('pow');score+=200;
+if(i.t=='m'&&p.hp<2)setHp(2);
+else if(i.t=='fl')setHp(3);
+else if(i.t=='st'){p.star=600;pop(i.x,i.y,'INVINCIBLE!')}
+else if(i.t=='mg'){p.magnet=600;pop(i.x,i.y,'MAGNET!')}
+else if(i.t=='dc'){p.doubleCoin=600;pop(i.x,i.y,'2X COINS!')}
+else if(i.t=='life'){lives++;pop(i.x,i.y,'1UP!')}
+else if(i.t=='m')score+=300;
+}
+}
+
+for(const e of ens){
+if(e.dead||(lv===24&&e.t=='b'&&p.puzzleStep<3)||!ov(p,e))continue;
+if(p.star>0){kill(e,1);continue}
+if(p.vy>0&&p.y+p.h-p.vy<=e.y+e.h*0.65&&e.t!='z'){
+dmg(e,1);p.vy=k.j?-11:-7;p.jc=1;p.inv=Math.max(p.inv,8);
+}else hurt();
+}
+
+if(state=='play'&&p.x+p.w>L.fx&&!ens.some(e=>e.t=='b'&&!e.dead)&&p.key){
+state='win';wt=0;sfx('win');score+=1000*(sv.df+1)>>0;sv.missions.levels++;
+}
+}
+
+function eu(e){
+if(e.dead){e.dt++;if(e.dead==2){e.vy+=GR;e.y+=e.vy;e.x+=e.vx}return}
+if(Math.abs(e.x-P.x)>760)return;
+if(lv===24&&e.t=='b'&&P.puzzleStep<3)return;
+if(e.fl>0)e.fl--;
+if(e.fz>0){e.fz--;e.vx=0;e.vy=Math.min(e.vy+GR,12);mv(e);return}
+
+if(e.t=='f'){e.ph+=0.04;e.x=e.ox+Math.sin(e.ph)*100;e.y=e.oy+Math.sin(e.ph*2.3)*20;e.d=Math.cos(e.ph)>0?1:-1;return}
+const dx=P.x-e.x;let v=e.sp*e.d;
+
+if(e.t=='g'){
+e.ph+=0.05;const ddx=P.x-e.x,ddy=P.y-e.y;
+if(Math.abs(ddx)<420){e.x+=Math.sign(ddx)*0.8;e.y+=Math.sign(ddy)*0.5+Math.sin(e.ph)*0.8}
+e.d=ddx>0?1:-1;return;
+}
+if(e.t=='s'){
+e.d=dx>0?1:-1;v=Math.sin(T0*0.035+e.ox)*0.7;
+if(Math.abs(dx)<520&&++e.at%Math.max(48,92-lv*2)==0){
+const ang=Math.atan2((P.y+P.h/2)-(e.y+e.h/2),dx);
+for(let j=-1;j<=1;j++){const a=ang+j*0.22;fbs.push({x:e.x+e.w/2,y:e.y+e.h/2,vx:Math.cos(a)*3.4,vy:Math.sin(a)*3.4,r:7,h:1,l:180})}
+sfx('fire');
+}
+}
+if(e.t=='q'){
+e.d=dx>0?1:-1;
+if(Math.abs(dx)<430&&++e.at%105<34)v=e.d*e.sp*3.1;
+else v=e.d*e.sp*0.45;
+}
+if(e.t=='r'){
+e.d=dx>0?1:-1;v=0;
+if(Math.abs(dx)<420&&++e.at%Math.max(60,110-lv*2)==0){
+fbs.push({x:e.x+e.w/2,y:e.y+10,vx:e.d*2.8,vy:0,r:5,h:1,l:160,s:1});sfx('fire');
+}
+}
+if(e.t=='k'&&Math.abs(dx)<360&&(dx>0)==(e.d>0))v=e.sp*4;
+if(e.t=='j'){
+e.d=dx>0?1:-1;v=Math.abs(dx)<320?e.sp*e.d:0;
+if(e.og){v*=0.2;if(--e.jt<=0){e.vy=-10.5;e.jt=60+Math.random()*40|0}}
+}
+if(e.t=='b'){
+e.at++;e.d=dx>0?1:-1;const rg=e.hp<e.mh/2;
+v=Math.abs(dx)<420?e.sp*(rg?1.25:0.9)*e.d:0;
+if(e.og&&e.at%Math.max(85,125-lv)==0)e.vy=-9-(rg?1:0);
+const fr=Math.max(58,[132,112,94][sv.df]-lv);
+if(e.at%fr==0){
+const n=1+(lv>>4)+(rg?1:0);
+for(let i=0;i<n;i++)fbs.push({x:e.x+e.w/2,y:e.y+20,vx:e.d*(2.2+i*0.35),vy:-1.0-i*0.45,r:6,h:1,l:170});
+sfx('fire');
+}
+if(e.at%230==0){
+const N=6;
+for(let a=0;a<N;a++){const q=a*6.283/N;fbs.push({x:e.x+e.w/2,y:e.y+30,vx:Math.cos(q)*2.0,vy:Math.sin(q)*2.0,r:6,h:1,l:100})}
+burst(e.x+e.w/2,e.y+30,'#ff3a1a',20,5);sfx('fire');
+}
+if(lv>=25&&e.at%([150,125,105][lv-25])===0){
+ const cx=e.x+e.w/2,cy=e.y+22,aim=Math.atan2(P.y+P.h/2-cy,P.x+P.w/2-cx);
+ const count=lv===25?7:lv===26?5:3;
+ for(let j=0;j<count;j++){const a=lv===26?aim+(j-2)*.19:lv===25?j*6.283/7:aim+(j-1)*.12;const sp=lv===27?4.1:3.0;fbs.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:lv===27?9:6,h:1,l:190})}
+ burst(cx,cy,lv===25?'#ff9ce9':lv===26?'#ff6a35':'#a58aff',18,5);sfx('fire');
+}
+}
+
+const fx=(e.d>0?e.x+e.w+3:e.x-3)/T|0;
+if(e.og&&e.t!='j'&&e.t!='r'&&!sol(fx,(e.y+e.h+6)/T|0)){
+if(e.t=='b')v=0;else{e.d*=-1;v=e.sp*e.d}
+}
+e.vx=v;e.vy=Math.min(e.vy+GR,12);const h=mv(e);
+if(h.w&&['w','a','k','z'].includes(e.t))e.d*=-1;
+if(e.y>520)e.dead=3;
+}
+
+function upd(){
+T0++;
+for(const p of parts){p.x+=p.vx;p.y+=p.vy;if(!p.tx)p.vy+=0.2;p.l--}
+parts=parts.filter(p=>p.l>0);
+
+if(state=='play'){
+st++;pl();
+if(state==='play'&&!storyFlags.mid&&P.x>L.fx*.46){storyFlags.mid=true;if(!((sv.storySeen[lv]||{}).mid))showStory('mid')}
+if((state==='play'&&!storyFlags.boss&&P.puzzleStep>=3)||(state==='play'&&!storyFlags.boss&&ens.some(e=>e.t==='b'&&!e.dead&&Math.abs(e.x-P.x)<390))){storyFlags.boss=true;if(!((sv.storySeen[lv]||{}).boss))showStory('boss')}
+if(state=='play'||state=='dying'){
+ens.forEach(eu);ens=ens.filter(e=>!(e.dead&&e.dt>40||e.dead==3));
+for(const i of items){
+if(i.t=='fl')continue;
+i.vx=i.d*(i.t=='st'?1.8:1.4);i.vy=Math.min(i.vy+GR,12);
+const h=mv(i);if(h.w)i.d*=-1;
+if(i.t=='st'&&i.og)i.vy=-8;
+if(i.y>520)i.g=1;
+}
+items=items.filter(i=>!i.g);
+
+for(const f of fbs){
+f.x+=f.vx;f.vy+=f.h?0.04:f.s?0:0.35;f.y+=f.vy;f.l--;
+const tx=(f.x+Math.sign(f.vx)*f.r)/T|0;
+if(sol(tx,f.y/T|0))f.l=0;
+else if(sol(f.x/T|0,(f.y+f.r)/T|0)){if(f.h||f.s)f.l=0;else if(f.vy>0)f.vy=-4}
+if(f.l<=0){burst(f.x,f.y,'#ff7a1a',5,2);continue}
+const b={x:f.x-f.r,y:f.y-f.r,w:f.r*2,h:f.r*2};
+if(f.h){if(ov(P,b)){hurt();f.l=0}}
+else for(const e of ens)if(!e.dead&&ov(e,b)){
+if(f.pi){f.ht=f.ht||[];if(f.ht.includes(e))continue;f.ht.push(e)}
+dmg(e,f.d||1);if(f.fz)e.fz=f.fz;
+if(!f.pi){f.l=0;break}
+}
+}
+fbs=fbs.filter(f=>f.l>0);
+}
+}else if(state=='dying'){
+P.vy+=GR;P.y+=P.vy;
+if(++dt>100){
+lives--;
+if(lives<=0){state='ui';$('os').textContent='Score: '+score+' · '+DN[sv.df];sv.hi=Math.max(sv.hi,score);save();trans(()=>show('over'))}
+else{state='ui';trans(()=>start(lv))}
+}
+}else if(state=='win'){
+wt++;
+if(wt<50){P.x=L.fx-8;P.vx=0;P.f=1;P.og=0;P.y=Math.min(P.y+2.5,13*T-P.h)}
+else{P.vx=2;P.vy=Math.min(P.vy+GR,12);P.f=1;mv(P)}
+if(wt%6==0)burst(L.fx+Math.random()*200-100,100+Math.random()*100,['#ff5a5a','#ffd23f','#5ae0ff','#7dff7a'][wt%4],12,4);
+if(wt==170){
+state='ui';sv.hi=Math.max(sv.hi,score);if(lv<25)sv.un=Math.max(sv.un,Math.min(25,lv+2));save();
+$('ws').textContent='Final score: '+score+' · '+DN[sv.df];
+$('cs').textContent='Score '+score+'  ·  Coins '+coins+'  ·  Wallet '+sv.wal+'  ·  '+DN[sv.df];
+$('nxt').style.display=lv<23?'':'none';
+trans(()=>showStory('outro',()=>{state='ui';show(lv==24?'winv':'clear')}));
+}
+}
+
+for(const k in bumps)if(--bumps[k]<=0)delete bumps[k];
+if(L&&state!='menu'){const tx=P.x-VW*0.42;cam+=(tx-cam)*0.1;cam=Math.max(0,Math.min(L.W*T-VW,cam))}
+}
+
+function bg(th,cx){
+const c=TH[th],gr=g.createLinearGradient(0,0,0,VH);
+gr.addColorStop(0,c.s[0]);gr.addColorStop(.58,c.s[1]);gr.addColorStop(1,th===4?'#24101e':'#172447');g.fillStyle=gr;g.fillRect(0,0,VW,VH);
+const md=(v,m)=>((v%m)+m)%m,cir=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()},tri=(x,y,w,h,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(x-w/2,y);g.lineTo(x,y-h);g.lineTo(x+w/2,y);g.fill()};
+const hl=(col,par,b,a,f)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,VH);for(let x=0;x<=VW;x+=12)g.lineTo(x,b+Math.sin((x+cx*par)*f)*a+Math.sin((x+cx*par)*f*2.7)*a*.3);g.lineTo(VW,VH);g.fill()};
+// distant atmospheric silhouettes unique to each biome
+if(th===0){
+  cir(672,83,76,'#fff4a02b');cir(672,83,48,'#fff4c9');cir(672,83,35,'#fff9dd');
+  for(let i=0;i<7;i++){let x=md(i*190-cx*.16-T0*.22,1250)-160,y=55+(i%3)*38;g.fillStyle='#ffffffa8';for(let j=0;j<4;j++)cir(x+j*19,y+(j%2)*-7,17-j%2*4,'#ffffffa8')}
+  for(let i=0;i<9;i++){let x=md(i*140-cx*.24,1300)-80;g.fillStyle=i%2?'#438e71':'#367b68';g.beginPath();g.moveTo(x,365);g.quadraticCurveTo(x-12,270,x+28,235);g.quadraticCurveTo(x+65,265,x+58,365);g.fill();g.fillStyle='#8bca86';cir(x+26,270,20,'#8bca8666')}
+  hl('#7bd66b',.22,335,34,.006);hl('#4fb84a',.42,390,28,.01);
+}else if(th===1){
+  for(let i=0;i<18;i++){let x=md(i*62-cx*.29,1120)-60;g.fillStyle='#20173f';g.beginPath();g.moveTo(x-22,0);g.lineTo(x,35+(i*31)%75);g.lineTo(x+22,0);g.fill()}
+  for(let i=0;i<13;i++){let x=md(i*105-cx*.42,1200)-40,y=235+(i*37)%165;tri(x,y,32,95,i%2?'#4b397e':'#34265e');cir(x,y-45,5,'#9df5ff88')}
+  hl('#2a2050',.25,342,40,.007);hl('#1c1438',.48,400,28,.012);
+}else if(th===2){
+  cir(635,103,82,'#fff6c233');cir(635,103,54,'#fff3bd');cir(635,103,41,'#fff9dc');
+  for(let i=0;i<6;i++){let x=md(i*220-cx*.12,1350)-100;tri(x,408,280,180+(i*37)%85,'#c08c49');tri(x+20,408,180,140+(i*19)%65,'#e0ad60')}
+  for(let i=0;i<9;i++){let x=md(i*135-cx*.34,1100)-40;g.fillStyle='#4e5530';g.fillRect(x,335,9,65);g.fillStyle='#398344';cir(x+3,326,21,'#4e9a4d');cir(x-12,338,13,'#3d8742');cir(x+17,340,12,'#3d8742')}
+  hl('#f0c46a',.18,350,28,.005);hl('#e0a850',.38,402,24,.008);
+}else if(th===3){
+  cir(650,82,47,'#f5fbff');cir(650,82,68,'#eaf5ff33');
+  for(let i=0;i<8;i++){let x=md(i*190-cx*.18,1450)-100;tri(x,420,300,210+(i*43)%90,'#91aecd');tri(x+20,420,190,145+(i*23)%65,'#c4d8ee')}
+  for(let i=0;i<90;i++){let x=md(i*97+Math.sin(T0*.025+i)*24-cx*.05,VW),y=md(i*53+T0*(.6+i%3*.3),VH);cir(x,y,1+i%2,'#ffffffb0')}
+  hl('#e4f3ff',.28,385,18,.008);hl('#9bbfe5',.45,420,18,.012);
+}else if(th===4){
+  for(let i=0;i<7;i++){let x=md(i*190-cx*.22,1350)-90;g.fillStyle='#260c18';g.fillRect(x,205,112,280);g.fillRect(x-12,185,28,80);g.fillRect(x+96,170,28,95);tri(x+55,205,140,100,'#3a1527');g.fillStyle='#ff9a42';rr(x+27,285,12,25,5,'#ff9a42');rr(x+72,325,10,20,5,'#ff9a42')}
+  for(let i=0;i<40;i++){let x=md(i*83+Math.sin(T0*.02+i)*22,VW),y=VH-md(T0*(.8+i%3*.5)+i*61,VH);cir(x,y,1.5+i%3,'#ffb05caa')}
+  hl('#4a111c',.28,395,22,.01);
+}else if(th===5){
+  for(let i=0;i<15;i++){let x=md(i*105-cx*.17,1450)-90;tri(x,420,230,170+(i*29)%100,'#34336f');cir(x+18,270+(i*29)%80,4,'#b2f6ff')}
+  for(let i=0;i<8;i++){let x=md(i*180-cx*.3,1350)-80;g.strokeStyle='#9a8cff77';g.lineWidth=5;g.beginPath();g.moveTo(x,410);g.lineTo(x+40,220);g.lineTo(x+100,410);g.stroke();cir(x+40,220,8,'#d9d0ff')}
+  hl('#45418c',.22,350,24,.008);hl('#28265d',.45,410,24,.012);
+}else{
+  for(let i=0;i<9;i++){let x=md(i*155-cx*.2,1400)-90;g.fillStyle='#211a48';rr(x,170,78,310,8,'#241b4d');rr(x+8,185,62,8,3,'#7863bd');tri(x+39,175,90,96,'#51428a');g.strokeStyle='#a88aff77';g.lineWidth=3;g.beginPath();g.moveTo(x+10,290);g.lineTo(x+39,230);g.lineTo(x+68,290);g.stroke()}
+  hl('#30235c',.22,355,22,.008);hl('#17132f',.46,420,24,.012);
+}
+// shared anime atmosphere: soft drifting clouds, lens glow, foreground motes
+if(th!==4){for(let i=0;i<4;i++){const x=md(i*270-cx*.12-T0*.12,1080)-100,y=65+(i%2)*48;g.globalAlpha=.15;for(let j=0;j<4;j++)cir(x+j*22,y+(j%2)*-6,18,'#ffffff');g.globalAlpha=1}}
+const glow=g.createRadialGradient(400,170,10,400,170,360);glow.addColorStop(0,th===4?'#ff78401c':'#c7eaff1a');glow.addColorStop(1,'#0000');g.fillStyle=glow;g.fillRect(0,0,VW,VH);
+// subtle foreground grass / stone silhouettes add depth
+if(th===0||th===2||th===3){g.globalAlpha=.35;for(let i=0;i<34;i++){const x=md(i*29-cx*.65,VW),y=420+(i%4)*7;g.strokeStyle=th===3?'#eaf6ff':'#183e36';g.lineWidth=2;g.beginPath();g.moveTo(x,y+12);g.quadraticCurveTo(x-7,y-2,x-10,y-8);g.moveTo(x,y+12);g.quadraticCurveTo(x+5,y-2,x+10,y-7);g.stroke()}g.globalAlpha=1}
+}
+
+const rr=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+function cir2(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+
+function dtile(t,x,y,tx,ty){
+const c=TH[L.th],shine=(Math.sin(T0*.035+tx*.8+ty)*.5+.5);
+if(t===1){
+ const gr=g.createLinearGradient(x,y,x,y+T);gr.addColorStop(0,c.t);gr.addColorStop(.22,c.d);gr.addColorStop(1,'#10182b');rr(x,y,T,T,5,gr);
+ if(!M[ty-1]||M[ty-1][tx]!==1){rr(x+1,y+1,T-2,9,4,c.t);g.fillStyle='#ffffff55';rr(x+2,y+1,T-4,2,2,'#ffffff66');g.fillStyle=c.t;for(let i=0;i<4;i++){g.beginPath();g.moveTo(x+i*8+1,y+9);g.lineTo(x+i*8+4,y+14+(i%2)*3);g.lineTo(x+i*8+7,y+9);g.fill()}}
+ g.strokeStyle='#ffffff24';g.lineWidth=1;g.strokeRect(x+.5,y+.5,T-1,T-1);
+}else if(t===2){
+ const gr=g.createLinearGradient(x,y,x+T,y+T);gr.addColorStop(0,c.b);gr.addColorStop(1,'#171c37');rr(x,y,T,T,4,gr);g.strokeStyle='#ffffff36';g.lineWidth=1;g.strokeRect(x+1,y+1,T-2,T-2);g.strokeStyle='#0006';g.beginPath();g.moveTo(x+10,y);g.lineTo(x+10,y+T);g.moveTo(x+23,y+3);g.lineTo(x+23,y+T);g.moveTo(x,y+17);g.lineTo(x+T,y+17);g.stroke();
+}else if(t===3){rr(x,y,T,T,6,'#9a5b13');rr(x+2,y+2,T-4,T-4,5,`hsl(43,100%,${52+10*shine}%)`);g.strokeStyle='#fff9a0';g.lineWidth=2;g.strokeRect(x+4,y+4,T-8,T-8);g.fillStyle='#fff';g.font='bold 21px sans-serif';g.textAlign='center';g.fillText('?',x+16,y+24)}
+else if(t===4){rr(x,y,T,T,5,'#514b62');rr(x+3,y+3,T-6,T-6,4,'#a69ab4');g.strokeStyle='#ffffff55';g.strokeRect(x+4,y+4,T-8,T-8)}
+else if(t===6){rr(x,y,T,T,3,'#593a2c');g.strokeStyle='#c18a55';g.lineWidth=2;g.strokeRect(x+2,y+2,T-4,T-4);g.strokeStyle='#261b28';g.beginPath();g.moveTo(x+10,y);g.lineTo(x+10,y+T);g.moveTo(x+22,y);g.lineTo(x+22,y+T);g.stroke();if(ty===10){cir2(x+16,y+16,8,'#ffd23f');cir2(x+16,y+16,4,'#fff6b5')}}
+else if(t===7){g.fillStyle='#dfeeff';g.beginPath();g.moveTo(x,y+T);g.lineTo(x+5,y+8);g.lineTo(x+11,y+T);g.lineTo(x+17,y+5);g.lineTo(x+23,y+T);g.lineTo(x+28,y+12);g.lineTo(x+T,y+T);g.fill();g.strokeStyle='#fff';g.stroke()}
+else if(t===8){rr(x+12,y+8,7,24,3,'#79502d');g.fillStyle='#4fcf72';g.beginPath();g.moveTo(x+16,y+7);g.quadraticCurveTo(x+5,y-1,x+2,y+13);g.quadraticCurveTo(x+11,y+17,x+16,y+7);g.quadraticCurveTo(x+23,y+1,x+30,y+12);g.quadraticCurveTo(x+24,y+19,x+16,y+7);g.fill()}
+else if(t===9){rr(x+2,y+2,28,29,7,'#35266f');rr(x+6,y+6,20,21,5,'#b79cff');cir2(x+16,y+16,6,'#f8eaff');cir2(x+16,y+16,3,'#8f6dff');g.strokeStyle='#e8d8ff';g.lineWidth=2;g.strokeRect(x+1,y+1,30,30)}
+else if(t===10){rr(x+2,y+1,28,31,5,'#31265f');g.strokeStyle='#b7a1ff';g.lineWidth=3;g.strokeRect(x+5,y+3,22,27);for(let yy=8;yy<29;yy+=7)rr(x+7,yy,18,2,1,'#d5c5ff')}
+}
+
+const eye=(x,y,r)=>{g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(x+r*0.35,y,r*0.5,0,7);g.fill()};
+const el=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
+
+function pip(p){
+const cc=CH[sv.ch];g.save();g.translate(p.x+p.w/2,p.y+p.h);
+el(0,0,12,3.5,'rgba(0,0,0,0.32)');const sc=p.h/38;g.scale(sc*p.f,sc);
+const run=Math.abs(p.vx)>0.5&&p.og,sw=run?Math.sin(T0*0.5)*7:0,air=!p.og,bob=run?Math.abs(Math.sin(T0*0.5))*2:Math.sin(T0*0.08),dead=state==='dying',win=state==='win'&&wt>=50;
+if(p.dj){g.translate(0,-19);g.rotate(p.sp);g.translate(0,19)}
+if(dead)g.rotate(Math.sin(T0*0.3)*0.3);
+const hair=p.star>0?`hsl(${T0*12%360},95%,62%)`:cc.h;
+// Anime hero aura, dash streaks and flowing scarf
+if(p.dash>0){g.globalAlpha=.22;for(let i=1;i<=4;i++){el(-p.f*i*7,-18,12-i*1.5,5,cc.h)}g.globalAlpha=1}
+if(p.ult>0){g.globalAlpha=.12+0.08*Math.sin(T0*.25);cir2(0,-22,28,cc.h);g.globalAlpha=1}
+if(p.star>0||p.inv>0){g.globalAlpha=.22+.12*Math.sin(T0*.3);cir2(0,-21,25,p.star>0?'#ffe66d':'#9fe8ff');g.globalAlpha=1}
+if(p.cdt>0&&p.cdt>CH[sv.ch].cd-5){g.save();g.rotate(p.f*(.35+Math.sin(T0*.4)*.08));g.globalAlpha=.75;g.strokeStyle='#e9f8ff';g.lineWidth=3;g.beginPath();g.arc(18,-25,25,-1.05,.65);g.stroke();g.strokeStyle=cc.h;g.lineWidth=5;g.beginPath();g.arc(18,-25,29,-.9,.35);g.stroke();g.restore();g.globalAlpha=1}
+const scarfWave=Math.sin(T0*.24)*5;g.fillStyle=cc.s;g.beginPath();g.moveTo(-8,-20+bob);g.quadraticCurveTo(-19,-25+bob+scarfWave,-24,-15+bob+scarfWave);g.lineTo(-18,-9+bob);g.lineTo(-10,-12+bob);g.fill();g.strokeStyle='#ffffff66';g.lineWidth=1;g.beginPath();g.moveTo(-12,-17+bob);g.quadraticCurveTo(-19,-19+bob+scarfWave,-22,-14+bob+scarfWave);g.stroke();
+// articulated anime legs and polished boots
+for(const [x,off,phase] of [[-5,air?-3:sw,0],[5,air?3:-sw,Math.PI]]){g.save();g.translate(x,-11+bob);g.rotate(run?Math.sin(T0*.5+phase)*.48:air?phase===0?-.25:.25:0);rr(-3,-1,6,12,2,'#25263f');rr(-6,7,12,5,3,'#f7f3ff');rr(-5,7,9,2,2,cc.h);g.restore()}
+// fitted anime jacket
+rr(-10,-25+bob,20,15,5,cc.s);g.strokeStyle='#f7e7ff';g.lineWidth=1.3;g.strokeRect(-8,-23+bob,16,10);g.fillStyle=cc.h;g.fillRect(-2,-24+bob,4,13);cir2(0,-17+bob,2,'#ffe36e');
+// arms / gloves
+for(const side of [-1,1]){g.save();g.translate(side*10,-21+bob);g.rotate(side*(run?Math.sin(T0*.5+(side===1?Math.PI:0))*.62:air?-.38:.08));rr(-3,-1,7,11,3,cc.h);rr(-4,7,9,5,3,'#f4f1ff');cir2(0,10,2,'#fff');g.restore()}
+// face and ears
+el(-11,-16+bob,3,3.5,'#ffc7a8');el(11,-16+bob,3,3.5,'#ffc7a8');el(0,-29+bob,11,12,'#ffd6bd');
+// anime hair cap with individual spikes
+el(0,-36+bob,11,7,hair);g.fillStyle=hair;g.beginPath();g.moveTo(-11,-34+bob);g.lineTo(-15,-43+bob);g.lineTo(-7,-40+bob);g.lineTo(-4,-49+bob);g.lineTo(1,-41+bob);g.lineTo(7,-48+bob);g.lineTo(8,-39+bob);g.lineTo(15,-43+bob);g.lineTo(11,-30+bob);g.closePath();g.fill();
+// character-specific headband / horns / glasses accents
+if(cc.a===1){g.fillStyle='#e9f1ff';g.fillRect(-11,-35+bob,22,3);g.fillStyle='#f4d36c';g.fillRect(7,-35+bob,5,3)}
+else if(cc.a===2){g.fillStyle=cc.h;for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(i*4-3,-39+bob);g.lineTo(i*4,-49+bob-(i===0?4:0));g.lineTo(i*4+3,-39+bob);g.fill()}}
+else if(cc.a===3){g.fillStyle='#fff0d0';g.fillRect(-11,-35+bob,22,4)}
+else if(cc.a===5){g.strokeStyle='#202438';g.lineWidth=1.4;g.strokeRect(-7,-31+bob,6,5);g.strokeRect(1,-31+bob,6,5);g.beginPath();g.moveTo(-1,-29+bob);g.lineTo(1,-29+bob);g.stroke()}
+else if(cc.a===6){g.fillStyle='#ffb7ec';for(const x of[-1,1]){g.beginPath();g.moveTo(x*7,-34+bob);g.lineTo(x*14,-49+bob);g.lineTo(x*5,-42+bob);g.fill()}cir2(0,-36+bob,3,'#fff')}
+else if(cc.a===7){g.fillStyle='#fff0d6';for(const x of[-1,1]){g.beginPath();g.moveTo(x*6,-34+bob);g.lineTo(x*13,-51+bob);g.lineTo(x*4,-43+bob);g.fill()}g.fillStyle='#ff9b48';g.fillRect(-11,-36+bob,22,3)}
+else if(cc.a===8){g.fillStyle='#ffe36e';g.beginPath();g.moveTo(-12,-35+bob);g.lineTo(-8,-50+bob);g.lineTo(0,-40+bob);g.lineTo(8,-50+bob);g.lineTo(12,-35+bob);g.fill();cir2(0,-39+bob,2,'#fff')}
+else if(cc.a===9){g.strokeStyle='#c7b4ff';g.lineWidth=3;g.beginPath();g.arc(0,-31+bob,14,Math.PI,0);g.stroke();cir2(-12,-31+bob,2,'#fff');cir2(12,-31+bob,2,'#fff')}
+else{g.fillStyle='#ffe36e';g.fillRect(-11,-35+bob,22,2)}
+// large expressive eyes with iris highlights
+for(const x of [-4.5,4.5]){g.fillStyle='#fff';g.beginPath();g.ellipse(x,-27+bob,3.1,4.1,0,0,7);g.fill();g.fillStyle=cc.a===2?'#e9f7ff':cc.h;g.beginPath();g.ellipse(x+.3,-26.5+bob,1.8,2.8,0,0,7);g.fill();cir2(x+.8,-27.5+bob,.8,'#fff');g.strokeStyle='#30243a';g.lineWidth=1.4;g.beginPath();g.moveTo(x-3,-31+bob);g.lineTo(x+2,-31.5+bob);g.stroke()}
+// nose, smile and cheek blush
+cir2(0,-23+bob,.8,'#e99a8d');g.strokeStyle='#9e5362';g.lineWidth=1;g.beginPath();g.arc(0,-21+bob,2.3,.2,2.8);g.stroke();el(-8,-22+bob,2.2,1.2,'#ff9da8');el(8,-22+bob,2.2,1.2,'#ff9da8');
+// signature hair ornament / star pin
+if(sv.ch%3===0){cir2(9,-40+bob,2.4,'#ffe36e');cir2(9,-40+bob,1,'#fff')}
+if(win){g.fillStyle='#ffe36e';g.beginPath();g.arc(0,-49,5,0,7);g.fill()}
+g.restore();
+}
+function den(e){
+g.save();g.translate(e.x+e.w/2,e.y+e.h);
+if(!e.dead&&e.t!='f'&&e.t!='g')el(0,0,e.w*0.45,4,'rgba(0,0,0,0.28)');
+if(e.dead==1)g.scale(1.2,0.3);
+if(e.dead==2){g.rotate(e.dt*0.4);g.translate(0,-e.h/2)}
+g.scale(e.d||1,1);
+if(e.fl&&e.fl%4<2)g.globalAlpha=0.5;
+const f=Math.sin(T0*0.2+e.ox)*2;
+if(e.t=='b'&&!e.dead){const pu=0.14+0.1*Math.sin(T0*0.15)+(e.hp<e.mh/2?0.18:0);const aura=lv===25?'rgba(255,120,220,':lv===26?'rgba(255,90,45,':lv===27?'rgba(145,110,255,':'rgba(255,50,30,';cir2(0,-30,56,aura+pu+')');cir2(0,-30,40,'rgba(255,200,60,'+pu*0.6+')')}
+if(e.t==='b'&&!e.dead){const pulse=.5+.5*Math.sin(T0*.12);g.globalAlpha=.22;g.strokeStyle=lv===24?'#c5a8ff':lv===25?'#ff9ce9':lv===26?'#ff9a43':'#bba4ff';g.lineWidth=2+pulse*2;g.beginPath();g.ellipse(0,-22,48+pulse*7,15+pulse*3,0,0,Math.PI*2);g.stroke();g.globalAlpha=1;if(e.at%Math.max(58,[132,112,94][sv.df]-lv)<13){g.globalAlpha=.25+pulse*.25;cir2(0,-30,68,'#ffefb0');g.globalAlpha=1}}
+if(e.fz>0)g.filter='hue-rotate(170deg) brightness(1.4)';
+else if(e.t=='b')g.filter='hue-rotate('+(lv*47%360)+'deg) saturate(1.45)';
+
+if(e.t=='w'){el(0,-12,14,12,'#9b4de0');el(-8,-2,6,3.5,'#5a2a90');el(8,-2+f,6,3.5,'#5a2a90');eye(3,-15,4);eye(10,-15,4);g.strokeStyle='#222';g.lineWidth=2;g.beginPath();g.moveTo(0,-22);g.lineTo(7,-19);g.moveTo(14,-22);g.lineTo(8,-19);g.stroke()}
+else if(e.t=='j'){if(!e.og)g.scale(0.85,1.15);el(0,-12,14,11,'#3ed17a');el(-9,-2,5,3,'#1d8a4a');el(9,-2,5,3,'#1d8a4a');eye(-5,-22,5);eye(5,-22,5);g.strokeStyle='#145a30';g.lineWidth=2;g.beginPath();g.arc(2,-10,4,0.2,2.9);g.stroke()}
+else if(e.t=='f'){const w=Math.sin(T0*0.4)*12;g.fillStyle='#ffd0a0';for(const s of[-1,1]){g.beginPath();g.moveTo(s*6,-14);g.lineTo(s*24,-14-w);g.lineTo(s*8,-6);g.fill()}el(0,-11,11,11,'#ff8a3d');eye(-3,-13,3.5);eye(5,-13,3.5);g.fillStyle='#fff';g.fillRect(-2,-6,2,4);g.fillRect(3,-6,2,4)}
+else if(e.t=='a'){g.fillStyle='#c9d3e8';for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(i*6-4,-24);g.lineTo(i*6,-33);g.lineTo(i*6+4,-24);g.fill()}el(0,-14,15,13,'#6a7a9a');el(-8,-2,6,3,'#33405a');el(8,-2-f,6,3,'#33405a');eye(5,-13,4);eye(12,-13,3);g.strokeStyle='#111';g.lineWidth=2;g.beginPath();g.moveTo(1,-20);g.lineTo(9,-17);g.stroke()}
+else if(e.t=='r'){el(0,-13,13,13,'#e0a040');g.fillStyle='#6a3a10';g.fillRect(-13,-26,26,4);el(0,-26,9,6,'#6a3a10');eye(4,-14,4);g.strokeStyle='#3a2008';g.lineWidth=3;g.beginPath();g.moveTo(8,-10);g.lineTo(22,-12);g.stroke()}
+else if(e.t=='g'){g.globalAlpha=0.75;el(0,-14,13,15,'#e8f0ff');g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(-13,-14);g.lineTo(-13,0);g.lineTo(-7,-5);g.lineTo(0,0);g.lineTo(7,-5);g.lineTo(13,0);g.lineTo(13,-14);g.fill();eye(-4,-16,3.5);eye(5,-16,3.5)}
+else if(e.t=='k'){el(0,-14,17,14,'#c4503a');g.fillStyle='#fff';for(const s of[-1,1]){g.beginPath();g.moveTo(s*10,-24);g.lineTo(s*18,-34);g.lineTo(s*14,-22);g.fill()}el(-9,-2,6,3,'#5a2010');el(9,-2+f,6,3,'#5a2010');eye(9,-16,4);g.strokeStyle='#111';g.lineWidth=2;g.beginPath();g.moveTo(3,-22);g.lineTo(13,-19);g.stroke()}
+else if(e.t=='z'){el(0,-11,14,11,'#4a8a3a');g.fillStyle='#e8e8f0';for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(i*6-3,-19);g.lineTo(i*6,-30);g.lineTo(i*6+3,-19);g.fill()}el(-8,-2,5,3,'#2a5a20');el(8,-2,5,3,'#2a5a20');eye(9,-12,3.5)}
+else if(e.t=='s'){g.globalAlpha=0.82;el(0,-15,15,19,'#6b55c9');el(0,-30,10,8,'#b7a8ff');g.fillStyle='#d8f5ff';g.beginPath();g.moveTo(-13,-8);g.lineTo(-27,5);g.lineTo(-7,0);g.moveTo(13,-8);g.lineTo(27,5);g.lineTo(7,0);g.fill();eye(-5,-18,4);eye(5,-18,4);cir2(0,-3,3,'#8ff7ff')}
+else if(e.t=='q'){el(0,-14,19,16,'#a65b31');g.fillStyle='#e7b14a';for(const x of[-12,12]){g.beginPath();g.moveTo(x,-24);g.lineTo(x*1.5,-39);g.lineTo(x+4,-22);g.fill()}el(-10,-2,7,4,'#542c20');el(10,-2,7,4,'#542c20');eye(-6,-17,4);eye(7,-17,4);g.strokeStyle='#f6d16b';g.lineWidth=3;g.beginPath();g.moveTo(-13,-7);g.lineTo(13,-7);g.stroke()}
+else if(e.t=='b'&&lv===24){
+ // Shadow King: a sorrowful fallen monarch, not an oversized monster.
+ g.globalAlpha=.24;cir2(0,-38,64,'#8d72c9');g.globalAlpha=1;
+ g.fillStyle='#211b3b';g.beginPath();g.moveTo(-27,-8);g.lineTo(-22,-55);g.lineTo(-13,-69);g.lineTo(0,-58);g.lineTo(13,-69);g.lineTo(22,-55);g.lineTo(28,-8);g.closePath();g.fill();
+ el(0,-49,20,21,'#d1b6a0');
+ g.fillStyle='#4b356d';g.beginPath();g.moveTo(-20,-62);g.lineTo(-17,-79);g.lineTo(-7,-68);g.lineTo(0,-83);g.lineTo(8,-68);g.lineTo(18,-78);g.lineTo(20,-61);g.fill();
+ g.fillStyle='#c9a65c';g.fillRect(-20,-64,40,4);for(const x of[-7,7]){cir2(x,-49,3,'#e9d9ff');cir2(x,-49,1.2,'#8f7cff')}
+ g.fillStyle='#5a3e7b';g.beginPath();g.moveTo(-22,-25);g.lineTo(-42,4);g.lineTo(-24,-4);g.lineTo(0,5);g.lineTo(24,-4);g.lineTo(42,4);g.lineTo(22,-25);g.fill();
+ g.strokeStyle='#c9a65c';g.lineWidth=3;g.beginPath();g.moveTo(-15,-29);g.lineTo(15,-29);g.stroke();cir2(0,-29,4,'#f4d77a');
+}
+else if(e.t=='b'&&lv===25){
+ // Celestial Kitsune: fox guardian with nine luminous tails.
+ g.globalAlpha=.28;cir2(0,-34,58,'#ff8de0');g.globalAlpha=1;
+ for(let i=0;i<9;i++){const a=-Math.PI/2+(i-4)*.22;g.strokeStyle=i%2?'#ffd4f4':'#ff8bdc';g.lineWidth=7;g.beginPath();g.moveTo(-4,-10);g.quadraticCurveTo(Math.cos(a)*42-4,-40+Math.sin(a)*24,Math.cos(a)*56,-58+Math.sin(a)*35);g.stroke()}
+ el(0,-24,29,25,'#fff0fa');g.fillStyle='#ffb4e7';g.beginPath();g.moveTo(-21,-39);g.lineTo(-31,-65);g.lineTo(-8,-48);g.moveTo(21,-39);g.lineTo(31,-65);g.lineTo(8,-48);g.fill();eye(-10,-29,5);eye(10,-29,5);g.fillStyle='#c25ca9';g.beginPath();g.moveTo(-5,-17);g.lineTo(0,-12);g.lineTo(5,-17);g.fill();cir2(0,-6,3,'#ff8bdc');
+}
+else if(e.t=='b'&&lv===26){
+ // Abyssal Dragon: armored dragon with broad wings and a burning core.
+ g.globalAlpha=.24;cir2(0,-35,62,'#ff572e');g.globalAlpha=1;
+ g.fillStyle='#6b2031';g.beginPath();g.moveTo(-15,-32);g.lineTo(-58,-62);g.lineTo(-47,-20);g.lineTo(-25,-4);g.lineTo(0,-18);g.lineTo(25,-4);g.lineTo(47,-20);g.lineTo(58,-62);g.lineTo(15,-32);g.closePath();g.fill();
+ el(0,-28,29,27,'#a83c3c');g.fillStyle='#ffd18a';for(const x of[-1,1]){g.beginPath();g.moveTo(x*12,-48);g.lineTo(x*24,-76);g.lineTo(x*7,-56);g.fill()}eye(-10,-34,6);eye(10,-34,6);cir2(0,-15,7,'#ffb347');g.strokeStyle='#ffcf82';g.lineWidth=3;g.beginPath();g.moveTo(-20,-7);g.lineTo(-30,4);g.moveTo(20,-7);g.lineTo(30,4);g.stroke();
+}
+else if(e.t=='b'&&lv===27){
+ // Crown Eater: floating void mask wrapped in broken crown shards.
+ g.globalAlpha=.3;cir2(0,-36,62,'#a58aff');g.globalAlpha=1;
+ g.fillStyle='#33235f';g.beginPath();g.moveTo(-35,-22);g.lineTo(-25,-62);g.lineTo(-10,-48);g.lineTo(0,-78);g.lineTo(12,-49);g.lineTo(30,-68);g.lineTo(34,-18);g.lineTo(22,2);g.lineTo(-22,2);g.closePath();g.fill();
+ el(0,-31,25,28,'#171326');g.strokeStyle='#bdaaff';g.lineWidth=4;g.beginPath();g.arc(0,-31,27,.2,Math.PI-.2);g.stroke();for(const x of[-10,10]){cir2(x,-35,5,'#fff');cir2(x,-35,2,'#9d7bff')}g.fillStyle='#c9b8ff';g.beginPath();g.moveTo(-8,-13);g.lineTo(0,-4);g.lineTo(8,-13);g.fill();
+}
+else{
+g.fillStyle='#8a1f1f';for(let i=0;i<4;i++){g.beginPath();g.moveTo(-34,-14-i*12);g.lineTo(-46,-20-i*12);g.lineTo(-34,-24-i*12);g.fill()}
+el(-14,-3,13,5,'#8a1f1f');el(14,-3,13,5,'#8a1f1f');el(0,-28,30,28,'#d83a3a');el(6,-20,17,17,'#ffd7a0');
+g.fillStyle='#fff';for(const x of[-22,18]){g.beginPath();g.moveTo(x-5,-50);g.lineTo(x,-66);g.lineTo(x+5,-50);g.fill()}
+g.fillStyle='#ffd23f';g.beginPath();g.moveTo(-14,-54);g.lineTo(-14,-68);g.lineTo(-7,-60);g.lineTo(0,-70);g.lineTo(7,-60);g.lineTo(14,-68);g.lineTo(14,-54);g.fill();
+eye(-4,-40,6);eye(12,-40,6);g.strokeStyle='#111';g.lineWidth=3;g.beginPath();g.moveTo(-12,-50);g.lineTo(2,-45);g.moveTo(22,-50);g.lineTo(10,-45);g.stroke();
+g.fillStyle='#fff';for(let i=0;i<4;i++)g.fillRect(i*5-4,-24,3,5);
+}
+g.restore();
+}
+
+function ditem(i){
+g.save();g.translate(i.x+12,i.y+24);
+if(i.t=='m'||i.t=='life'){
+const c=i.t=='m'?'#e83a3a':'#3ac84a';g.fillStyle='#ffe7c0';g.fillRect(-6,-12,12,12);g.fillStyle=c;g.beginPath();g.arc(0,-11,12,Math.PI,0);g.fill();
+cir2(-5,-17,3,'#fff');cir2(5,-15,2.5,'#fff');eye(-3,-7,1.8);eye(3,-7,1.8);
+}else if(i.t=='fl'){
+g.fillStyle='#2f9a3a';g.fillRect(-2,-12,4,12);for(const[c,r]of[['#ff4a1a',11],['#ffb01a',8],['#ffee55',5]])cir2(0,-17,r,c);eye(-2,-17,1.5);
+}else if(i.t=='mg'){
+g.rotate(Math.sin(T0*0.15)*0.3);g.fillStyle='#7ad1ff';g.beginPath();g.arc(0,-12,10,0,7);g.fill();
+g.fillStyle='#fff';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('M',0,-8);
+}else if(i.t=='dc'){
+g.rotate(Math.sin(T0*0.15)*0.3);g.fillStyle='#ffd23f';g.beginPath();g.arc(0,-12,10,0,7);g.fill();
+g.fillStyle='#4a2300';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('2x',0,-8);
+}else{
+g.rotate(Math.sin(T0*0.15)*0.3);g.fillStyle=`hsl(${T0*8%360},100%,60%)`;g.beginPath();
+for(let k=0;k<10;k++){const r=k%2?5:12,a=k*Math.PI/5-Math.PI/2;g.lineTo(Math.cos(a)*r,-12+Math.sin(a)*r)}
+g.fill();el(-3,-12,1.5,2,'#222');el(3,-12,1.5,2,'#222');
+}
+g.restore();
+}
+
+function hud(){
+// compact anime glass HUD with clear health, currency and ultimate status
+rr(10,9,340,54,13,'#07112dcc');g.strokeStyle='#b9dfff66';g.lineWidth=1;g.strokeRect(10.5,9.5,339,53);
+rr(17,16,102,22,7,'#1b2a55');cir2(29,27,7,'#ffd45b');cir2(29,27,3,'#fff4b0');g.fillStyle='#fff';g.font='bold 15px sans-serif';g.textAlign='left';g.fillText(''+coins,42,32);
+for(let i=0;i<3;i++){g.fillStyle=i<P.hp?'#ff587c':'#ffffff30';g.font='bold 18px sans-serif';g.fillText('♥',130+i*20,33)}
+g.fillStyle='#d9edff';g.font='bold 11px sans-serif';g.fillText('LIVES '+lives,200,31);g.fillStyle='#ffe9a0';g.fillText('WORLD '+(lv<25?`${(lv>>2)+1}-${lv%4+1}`:`RIFT ${lv-24}`),270,31);
+rr(18,43,315,8,4,'#0009');rr(19,44,313*Math.min(1,P.x/L.fx),6,3,'#60e59d');
+rr(455,10,335,53,13,'#07112dcc');g.strokeStyle='#cbb7ff77';g.strokeRect(455.5,10.5,334,52);
+g.fillStyle='#d8caff';g.font='bold 11px sans-serif';g.fillText('ULTIMATE POWER',470,26);rr(470,33,190,12,6,'#1b1740');rr(472,35,186*Math.min(1,(P.ult||0)/100),8,4,'#a879ff');g.fillStyle='#fff';g.font='bold 12px sans-serif';g.fillText(Math.floor(P.ult||0)+'%',668,44);
+g.fillStyle='#a9eaff';g.font='bold 10px sans-serif';g.fillText('X  '+CH[sv.ch].p.toUpperCase().slice(0,20),470,57);
+g.fillStyle='#ffe9a0';g.textAlign='right';g.font='bold 11px sans-serif';g.fillText('WALLET '+sv.wal+'  ·  '+DN[sv.df].toUpperCase(),780,57);
+if(P.key){rr(365,13,70,24,8,'#b58b2b');g.fillStyle='#fff7cf';g.textAlign='center';g.font='bold 11px sans-serif';g.fillText('KEY FOUND',400,29)}
+if(lv===24){rr(225,75,350,34,10,'#21174dcc');g.strokeStyle='#bdaaff88';g.strokeRect(225.5,75.5,349,33);g.fillStyle='#eee3ff';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('RUNE TRIAL  ·  ACTIVATE 1 → 2 → 3   ('+P.puzzleStep+'/3)',400,96)}
+if(P.cdt>0){rr(18,67,95,4,2,'#ffffff25');rr(18,67,95*Math.max(0,1-P.cdt/CH[sv.ch].cd),4,2,'#7ad1ff')}
+if(P.star>0)rr(120,67,Math.min(60,P.star/5),4,2,'#ffd45b');if(P.magnet>0)rr(185,67,Math.min(60,P.magnet/10),4,2,'#7ad1ff');
+const b=ens.find(e=>e.t==='b'&&!e.dead&&Math.abs(e.x-P.x)<700);
+if(b){const bx=250,by=VH-39,bw=300;rr(bx-5,by-21,bw+10,34,10,'#090d22dd');g.strokeStyle='#ffb3c477';g.strokeRect(bx-4.5,by-20.5,bw+9,33);g.fillStyle='#fff1f2';g.textAlign='center';g.font='bold 11px sans-serif';g.fillText(BN[lv]+'  ·  '+Math.max(0,b.hp)+' / '+b.mh,bx+bw/2,by-8);rr(bx,by,bw,9,5,'#1b1426');const grad=g.createLinearGradient(bx,by,bx+bw,by);grad.addColorStop(0,'#ff5578');grad.addColorStop(1,'#ffb04e');rr(bx+1,by+1,(bw-2)*Math.max(0,b.hp)/b.mh,7,4,grad)}
+if(st<130&&state==='play'){g.globalAlpha=Math.min(1,(130-st)/40);rr(180,145,440,54,16,'#08112dcc');g.strokeStyle='#ffffff55';g.strokeRect(180.5,145.5,439,53);g.textAlign='center';g.fillStyle='#fff';g.font='900 27px sans-serif';g.shadowColor='#73cfff';g.shadowBlur=14;const t=lv===24?'ULTIMATE ZONE: RUNE LABYRINTH':`WORLD ${(lv>>2)+1}-${lv%4+1}  ·  ${NM[lv]}`;g.fillText(t,400,179);g.shadowBlur=0;g.globalAlpha=1}
+}
+
+function rn(){
+g.setTransform(Q,0,0,Q,0,0);
+if(!L||state=='menu'){
+const th=(T0/500|0)%5,cx=T0*1.6;bg(th,cx);const c=TH[th];
+g.fillStyle=c.d;g.fillRect(0,416,VW,64);g.fillStyle=c.t;g.fillRect(0,416,VW,10);
+pip({x:200,y:386,w:22,h:30,vx:3,og:1,f:1,hp:2,star:0});return;
+}
+bg(L.th,cam);g.save();g.translate(-Math.round(cam),0);
+if(L.th==4){g.fillStyle='#ff5a1f';g.beginPath();g.moveTo(cam,VH);for(let x=0;x<=VW;x+=16)g.lineTo(cam+x,452+Math.sin((cam+x)*0.05+T0*0.1)*4);g.lineTo(cam+VW,VH);g.fill()}
+const x0=cam/T|0;
+for(let ty=0;ty<15;ty++)for(let tx=x0;tx<=x0+26&&tx<L.W;tx++){
+const t=M[ty][tx];if(t&&t!=5){const b=bumps[tx+','+ty]||0;dtile(t,tx*T,ty*T-Math.sin(b/8*Math.PI)*8,tx,ty)}
+}
+for(const c of C)if(!c.g&&Math.abs(c.x-cam-400)<440){
+cir2(c.x,c.y,14,'rgba(255,210,63,0.2)');g.fillStyle='#ffd23f';g.strokeStyle='#b57a00';g.lineWidth=2;
+g.beginPath();g.ellipse(c.x,c.y,Math.abs(Math.cos(T0*0.08+c.x*0.03))*6+2,9,0,0,7);g.fill();g.stroke();
+}
+for(const k of Ks)if(!k.g){
+const y=k.y+Math.sin(T0*0.1)*3;g.strokeStyle='#ffd23f';g.lineWidth=4;
+g.beginPath();g.arc(k.x+8,y+6,6,0,7);g.moveTo(k.x+8,y+12);g.lineTo(k.x+8,y+26);g.moveTo(k.x+8,y+22);g.lineTo(k.x+14,y+22);g.stroke();
+}
+const fx=L.fx;g.fillStyle='#ddd';g.fillRect(fx,3*T,5,10*T);cir2(fx+2,3*T-4,7,'#ffd23f');
+g.fillStyle='#ff4a6a';g.beginPath();g.moveTo(fx+5,3*T+4);g.lineTo(fx+50,3*T+20+Math.sin(T0*0.15)*3);g.lineTo(fx+5,3*T+36);g.fill();
+items.forEach(ditem);ens.forEach(den);
+for(const f of fbs){
+const k=f.col||'#ffb01a';cir2(f.x-f.vx*2,f.y,f.r*0.8,f.h?'rgba(255,60,30,0.28)':'rgba(255,170,40,0.25)');
+cir2(f.x-f.vx*4,f.y,f.r*0.55,f.h?'rgba(255,60,30,0.16)':'rgba(255,170,40,0.14)');
+cir2(f.x,f.y,f.r+3,f.col?k+'55':'#ff7a1a55');cir2(f.x,f.y,f.r,f.h?'#ff3a1a':k);cir2(f.x,f.y,f.r*0.5,'#fff3a0');
+}
+if(!(P.inv>0&&T0%4<2))pip(P);
+for(const p of parts){
+g.globalAlpha=Math.min(1,p.l/20);
+if(p.tx){g.fillStyle='#fff';g.font='bold 16px sans-serif';g.textAlign='center';g.fillText(p.tx,p.x,p.y)}
+else{g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s)}
+}
+g.globalAlpha=1;g.restore();
+// anime sparkle motes and soft speed streaks around the action
+for(let i=0;i<18;i++){const x=((i*137-T0*(.35+i%3*.18)-cam*.08)%VW+VW)%VW,y=(i*83+Math.sin(T0*.035+i)*24)%390+35;g.globalAlpha=.16+.22*(.5+.5*Math.sin(T0*.08+i));g.fillStyle=i%3===0?'#fff2b8':i%3===1?'#9feaff':'#d6b7ff';g.beginPath();g.arc(x,y,1+i%3*.45,0,Math.PI*2);g.fill()}g.globalAlpha=1;
+{const v=g.createRadialGradient(400,240,200,400,240,520);v.addColorStop(0,'#0000');v.addColorStop(1,'#0007');g.fillStyle=v;g.fillRect(0,0,VW,VH)}
+hud();
+}
+
+let ac,fsT=0;const isT=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+if(isT)document.body.classList.add('touch');
+const AC=()=>{
+if(isT&&!fsT){fsT=1;try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}
+if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)}catch(e){}
+if(ac&&ac.state=='suspended')ac.resume();
+};
+function tone(f,f2,d,t='square',v=0.08,w=0){
+if(!ac)return;const o=ac.createOscillator(),n=ac.createGain(),s=ac.currentTime+w;
+o.type=t;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);
+n.gain.setValueAtTime(v,s);n.gain.exponentialRampToValueAtTime(0.001,s+d);
+o.connect(n);n.connect(ac.destination);o.start(s);o.stop(s+d);
+}
+const S={
+coin:()=>{tone(988,1319,0.1);tone(1319,1319,0.2,'square',0.06,0.08)},
+jump:()=>tone(300,720,0.15),
+stomp:()=>tone(220,60,0.15,'sawtooth'),
+pow:()=>[0,1,2,3,4].forEach(i=>tone(400*1.26**i,400*1.26**i,0.1,'triangle',0.12,i*0.07)),
+hit:()=>tone(300,50,0.4,'sawtooth'),
+die:()=>[0,1,2,3].forEach(i=>tone(500-i*90,300-i*60,0.25,'triangle',0.12,i*0.2)),
+fire:()=>tone(900,200,0.12,'sawtooth',0.05),
+win:()=>[0,2,4,5,7,9,12].forEach((n,i)=>tone(392*2**(n/12),392*2**(n/12),0.18,'square',0.08,i*0.11))
+};
+const sfx=k=>{if(sv.snd)try{S[k]()}catch(e){}};
+
+let mi=0;
+setInterval(()=>{
+if(!ac||!sv.mus||state=='pause'||state=='ui')return;
+const th=L&&state!='menu'?L.th:(T0/500|0)%7,r=[262,196,220,247,175,330,392][th]||262,sc=[0,2,4,7,9,12,9,7],i=mi++;
+if(i%4==0)tone(r/2,r/2,0.3,'triangle',0.07);
+if(i%3!=2)tone(r*2**(sc[(i*3+(i>>3))%8]/12),r*2**(sc[(i*3+(i>>3))%8]/12),0.16,'square',0.025);
+},210);
+
+function show(id){
+save();document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==id));
+document.body.classList.toggle('pl',id=='none');kk={l:0,r:0,j:0,x:0};
+$('hb').style.display=id=='none'?'flex':'none';
+if(id=='pause')$('pd').textContent=(lv>=25?'SECRET RIFT '+(lv-24):'World '+((lv===24)?7:(lv>>2)+1)+'-'+(lv===24?'FINAL':lv%4+1))+' · '+WN[Math.min(6,lv===24?6:lv>>2)]+' · '+NM[lv]+' · '+DN[sv.df];
+}
+
+function trans(cb){
+if(busy)return;busy=1;$('fd').style.opacity=1;
+setTimeout(()=>{try{cb()}finally{busy=0;$('fd').style.opacity=0}},320);
+}
+
+function dfUI(){
+document.querySelectorAll('.dfr').forEach(r=>{r.innerHTML=DN.map((n,i)=>`<button class="b sm dfb${sv.df==i?' on':''}" data-d="${i}">${n}</button>`).join('')});
+}
+
+function setUI(){
+ $('tm').textContent='Music: '+(sv.mus?'ON ✓':'OFF');
+ $('ts').textContent='Sound Effects: '+(sv.snd?'ON ✓':'OFF');
+ $('rs').textContent=$('rs').dataset.c?'Tap again to confirm reset':'Reset Progress';
+ dfUI();$('player-speed').value=sv.speed;$('speed-value').textContent=sv.speed+'%';save();
+}
+
+function buildLv(){
+const d=$('lv');d.innerHTML='';
+WN.forEach((w,i)=>{
+const c=document.createElement('div');c.className='wc';
+c.innerHTML=`<h3>World ${i+1}<br>${w}</h3>`;
+for(let j=0;j<(i===WN.length-1?1:4);j++){
+const n=i===WN.length-1?24:i*4+j,b=document.createElement('button');b.className='lb';
+b.disabled=n+1>sv.un;
+b.innerHTML=`${n+1<=sv.un?'':'🔒 '}${i+1}-${j+1}${n+1<sv.un?' ★':''}<small>${NM[n]}</small>`;
+b.onclick=()=>{AC();trans(()=>start(n,1))};
+c.appendChild(b);
+}
+d.appendChild(c);
+});
+}
+
+function buildSecret(){
+ const d=$('secret-list');d.innerHTML='';
+ const unlocked=sv.un>=25;
+ $('secret-note').textContent=unlocked?'The Crown has opened the hidden rifts. Each one guards a powerful secret boss.':'Clear the main story and restore the Crown to unlock these three secret rifts.';
+ const names=['Starfall Shrine · Celestial Kitsune','Dragon Abyss · Abyssal Dragon','Crown Eater’s Rift · Crown Eater'];
+ names.forEach((name,i)=>{const b=document.createElement('button');b.className='b '+(unlocked?'':'g');b.style.minWidth='220px';b.disabled=!unlocked;b.textContent=(unlocked?'✦ ':'🔒 ')+name;b.onclick=()=>{AC();trans(()=>start(25+i,1))};d.appendChild(b)});
+}
+
+function go(x){
+AC();trans(()=>{
+if(x=='menu'||x=='levels'){state='menu'}
+if(x=='levels')buildLv();
+if(x=='shop')buildShop();
+if(x=='secret')buildSecret();
+if(x=='missions')buildMissions();
+if(x=='settings')setUI();
+dfUI();show(x);
+});
+}
+
+function buildShop(){
+$('wl').textContent='🪙 Wallet: '+sv.wal+'   ·   Page '+(sp+1)+'/'+Math.ceil(CH.length/10);
+const d=$('sg');d.innerHTML='';
+CH.forEach((c,i)=>{
+if(((i/10)|0)!=sp)return;
+const o=sv.own.includes(i),s=sv.ch==i,e=document.createElement('div');
+e.className='cd'+(s?' on':'');
+e.innerHTML=`<i style="background:linear-gradient(${c.h} 50%,${c.s} 50%);border-color:${c.k}"></i><b>${c.n}</b><small>${c.p}</small>`;
+const b=document.createElement('button');b.className='lb';
+b.textContent=s?'Selected ✓':o?'Select':'Buy 🪙'+c.c;
+b.disabled=s||(!o&&sv.wal<c.c);
+b.onclick=()=>{
+if(!o){if(sv.wal<c.c)return;sv.wal-=c.c;sv.own.push(i);sfx('pow')}
+sv.ch=i;save();buildShop();
+};
+e.appendChild(b);d.appendChild(e);
+});
+}
+
+let sp=0;
+$('pv').onclick=()=>{const n=Math.ceil(CH.length/10);sp=(sp+n-1)%n;buildShop()};
+$('nx').onclick=()=>{sp=(sp+1)%Math.ceil(CH.length/10);buildShop()};
+
+function buildMissions(){
+const ml=$('ml');ml.innerHTML='';
+const missions=[
+{id:'m1',text:'Collect 500 Coins',req:500,current:sv.missions.coins,reward:100},
+{id:'m2',text:'Defeat 50 Enemies',req:50,current:sv.missions.enemies,reward:150},
+{id:'m3',text:'Complete 5 Levels',req:5,current:sv.missions.levels,reward:200}
+];
+missions.forEach(m=>{
+const div=document.createElement('div');div.className='mission-card';
+const done=m.current>=m.req,claimed=sv.missionClaims[m.id];
+div.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:14px;color:#ffcb2e">${m.text}</span>
+<span style="font-size:12px">${Math.min(m.current,m.req)}/${m.req}</span>
+</div>
+<div style="margin-top:6px;height:6px;background:#fff2;border-radius:3px;overflow:hidden">
+<div style="width:${Math.min(100,(m.current/m.req)*100)}%;height:100%;background:#ffd23f"></div>
+</div>
+<button class="lb sm" style="margin-top:6px;width:100%" ${!done||claimed?'disabled':''} data-claim="${m.id}" data-reward="${m.reward}">
+${claimed?'Claimed ✓':(done?`Claim 🪙${m.reward}`:'In Progress')}
+</button>`;
+ml.appendChild(div);
+});
+const now=Date.now(),canClaimDaily=(now-sv.dailyReward>86400000);
+const days=Math.min(5,Math.floor((now-sv.lastDaily)/86400000)+1);
+const dailyAmount=50*days;
+$('dailyBtn').textContent=canClaimDaily?`Claim Daily Reward (🪙${dailyAmount})`:'Daily Reward Claimed Today';
+$('dailyBtn').disabled=!canClaimDaily;
+}
+
+$('dailyBtn').onclick=()=>{
+const now=Date.now();
+if(now-sv.dailyReward>86400000){
+const days=Math.min(5,Math.floor((now-sv.lastDaily)/86400000)+1);
+const amount=50*days;
+sv.wal+=amount;sv.dailyReward=now;sv.lastDaily=now;save();sfx('pow');buildMissions();
+pop(400,200,`+${amount} Coins!`);
+}
+};
+
+document.addEventListener('click',e=>{
+const d=e.target.closest('[data-d]');
+if(d){sv.df=+d.dataset.d;save();dfUI();AC();sfx('coin');return}
+const b=e.target.closest('[data-go]');
+if(b)go(b.dataset.go);
+const btn=e.target.closest('[data-claim]');
+if(btn){
+const id=btn.dataset.claim,reward=parseInt(btn.dataset.reward);
+if(!sv.missionClaims[id]){sv.missionClaims[id]=true;sv.wal+=reward;save();sfx('pow');buildMissions()}
+}
+});
+
+$('mp').onclick=()=>{AC();trans(()=>start(Math.min(sv.un,25)-1,1))};
+$('story-next').onclick=()=>{AC();if(storyAfter){const cb=storyAfter;storyAfter=null;cb()}else{state='play';show('none')}};
+$('tm').onclick=()=>{sv.mus^=1;save();setUI();AC();sfx('coin')};
+$('player-speed').oninput=e=>{sv.speed=Math.max(50,Math.min(160,Number(e.target.value)||100));$('speed-value').textContent=sv.speed+'%';save()};
+$('ts').onclick=()=>{sv.snd^=1;save();setUI();AC();if(sv.snd)sfx('coin')};
+$('rs').onclick=()=>{
+if($('rs').dataset.c){
+sv.un=1;sv.hi=0;sv.wal=0;sv.own=[0];sv.ch=0;sv.missions={coins:0,enemies:0,levels:0};sv.missionClaims={m1:false,m2:false,m3:false};sv.dailyReward=0;sv.lastDaily=0;
+save();delete $('rs').dataset.c;setUI();$('rs').textContent='Progress reset!';
+}else{$('rs').dataset.c=1;$('rs').textContent='Tap again to confirm'}
+};
+
+function pause(){
+if(state=='play'){state='pause';show('pause')}
+else if(state=='pause'){state='play';show('none')}
+}
+$('bp').onclick=pause;$('rsm').onclick=pause;
+$('br').onclick=$('rst').onclick=()=>{if(state=='play'||state=='pause'){AC();trans(()=>start(lv))}};
+$('ret').onclick=()=>{trans(()=>start(lv,1))};
+$('nxt').onclick=()=>{trans(()=>start(lv+1))};
+$('rpl').onclick=()=>{trans(()=>start(lv))};
+
+document.querySelectorAll('.ft').forEach(f=>f.innerHTML='<div class="badge">© 2026 Hafiz Subhan Ali. All Rights Reserved.</div><div>Created &amp; Owned By Hafiz Subhan Ali</div><a class="ig" href="https://www.instagram.com/ch_subhan53/" target="_blank" rel="noopener" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="6" fill="#e1306c"/><rect x="5" y="5" width="14" height="14" rx="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg>@ch_subhan53</a>');
+
+dfUI();
+
+const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',' ':'j',ArrowUp:'j',w:'j',W:'j',x:'x',X:'x'};
+addEventListener('keydown',e=>{
+AC();if(e.key=='Escape'||e.key=='p'){pause();return}if((e.key==='z'||e.key==='Z')&&!e.repeat){e.preventDefault();ultimate();return}
+const k=KM[e.key];if(k){e.preventDefault();if(!kk[k]){if(k=='j')pj=1;if(k=='x')px=1}kk[k]=1}
+});
+addEventListener('keyup',e=>{const k=KM[e.key];if(k)kk[k]=0});
+
+$('ut').addEventListener('pointerdown',e=>{e.preventDefault();AC();ultimate()});
+document.querySelectorAll('.tb[data-k]').forEach(b=>{
+const k=b.dataset.k;
+const on=e=>{e.preventDefault();AC();if(!kk[k]){if(k=='j')pj=1;if(k=='x')px=1}kk[k]=1};
+const off=e=>{kk[k]=0};
+b.addEventListener('pointerdown',on);
+['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,off));
+});
+
+addEventListener('blur',()=>{kk={l:0,r:0,j:0,x:0};if(state=='play')pause()});
+
+function rs(){
+const w=$('w'),por=innerHeight>innerWidth;
+const s=por?innerWidth/VW:Math.min(innerWidth/VW,innerHeight/VH);
+w.style.transform=`scale(${s})`;
+w.style.left=(innerWidth-VW)/2+'px';
+w.style.top=por?(VH*s-VH)/2+8+'px':(innerHeight-VH)/2+'px';
+document.body.classList.toggle('por',por);
+$('rot').style.top=(VH*s+24)+'px';
+Q=Math.min(2.5,Math.max(1,s*(devicePixelRatio||1)));
+cv.width=VW*Q;cv.height=VH*Q;
+}
+addEventListener('resize',rs);
+addEventListener('orientationchange',()=>setTimeout(rs,200));
+addEventListener('contextmenu',e=>{if(isT)e.preventDefault()});
+rs();
+
+console.log('%cPip Quest © 2026 Hafiz Subhan Ali · @ch_subhan53','color:#ffcb2e;font-weight:bold');
+
+let last=performance.now(),acc=0;
+function loop(t){
+acc+=Math.min(100,t-last);last=t;let n=0;
+while(acc>=16.67&&n++<5){upd();acc-=16.67}
+rn();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
